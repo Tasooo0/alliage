@@ -1,0 +1,8 @@
+{
+  "name": "ALLIAGE — Deux Nations. Une Ambition.",
+  "description": "Plateforme institutionnelle officielle d’ALLIAGE, réseau indépendant de la société civile franco-marocaine : actions, L’Almanach citoyen, actualités, événements et espace membre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

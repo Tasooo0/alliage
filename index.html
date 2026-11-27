@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALLIAGE — Deux Nations. Une Ambition.</title>
+    <meta
+      name="description"
+      content="ALLIAGE est un réseau indépendant de la société civile qui rapproche le Maroc et la France par la culture, la diplomatie citoyenne, l’entrepreneuriat et des initiatives concrètes."
+    />
+    <meta property="og:title" content="ALLIAGE — Deux Nations. Une Ambition." />
+    <meta
+      property="og:description"
+      content="ALLIAGE est un réseau indépendant de la société civile qui rapproche le Maroc et la France par la culture, la diplomatie citoyenne, l’entrepreneuriat et des initiatives concrètes."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ALLIAGE" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta
+      property="og:image"
+      content="/assets/aistudio/Logo_Rose_Illustration_Mains_Ongles__1__dd8cd483.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ALLIAGE — Deux Nations. Une Ambition." />
+    <meta
+      name="twitter:description"
+      content="Réseau indépendant franco-marocain : culture, dialogue citoyen, Almanach des propositions et actions concrètes."
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/Logo_Rose_Illustration_Mains_Ongles__1__dd8cd483.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        var isExtensionError = function (filename, stack) {
+          if (typeof filename === 'string' && /^(chrome|moz|safari-web)-extension:\/\//.test(filename)) {
+            return true;
+          }
+          if (typeof stack === 'string' && /(chrome|moz|safari-web)-extension:\/\//.test(stack)) {
+            return stack.indexOf(window.location.origin) === -1;
+          }
+          return false;
+        };
+        window.addEventListener(
+          'error',
+          function (event) {
+            var stack = event && event.error && event.error.stack;
+            if (isExtensionError(event && event.filename, stack)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (event) {
+            var reason = event && event.reason;
+            var stack = reason && reason.stack;
+            if (isExtensionError('', stack)) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-[#090C14] antialiased selection:bg-[#074FA9] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
