@@ -153,7 +153,7 @@ export function NetworkPage({
               e.preventDefault();
               onNavigate('/le-reseau');
             }}
-            className="inline-flex min-h-[36px] items-center gap-2 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
+            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Retour à l’annuaire du réseau
@@ -276,7 +276,7 @@ export function NetworkPage({
               </p>
 
               <div className="mt-8 space-y-6 text-base leading-relaxed text-[#1E2430]">
-                <section className="border border-slate-200 bg-white p-6">
+                <section className="border border-slate-200 bg-white p-4 sm:p-6">
                   <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#090C14]">
                     <BookOpen
                       className="h-5 w-5 text-[#074FA9]"
@@ -287,7 +287,7 @@ export function NetworkPage({
                   <p className="mt-3 text-[#4A5060]">{member.fullBio}</p>
                 </section>
 
-                <section className="border border-slate-200 bg-[#F7F8FA] p-6">
+                <section className="border border-slate-200 bg-[#F7F8FA] p-4 sm:p-6">
                   <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#090C14]">
                     <Compass
                       className="h-5 w-5 text-[#058F37]"
@@ -312,7 +312,7 @@ export function NetworkPage({
                 </section>
 
                 {memberArticles.length > 0 && (
-                  <section className="border border-slate-200 bg-white p-6">
+                  <section className="border border-slate-200 bg-white p-4 sm:p-6">
                     <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-[#090C14]">
                       <FileText
                         className="h-5 w-5 text-[#074FA9]"
@@ -366,7 +366,7 @@ export function NetworkPage({
                           e.preventDefault();
                           onNavigate(`/le-reseau/${prevMember.slug}`);
                         }}
-                        className="group flex items-center gap-3 border border-slate-200 bg-[#F7F8FA] p-4 transition-colors hover:border-[#074FA9] hover:bg-white"
+                        className="group flex min-h-[56px] items-center gap-3 border border-slate-200 bg-[#F7F8FA] p-4 transition-colors hover:border-[#074FA9] hover:bg-white"
                       >
                         <ArrowLeft
                           className="h-4 w-4 shrink-0 text-[#4A5060] group-hover:text-[#074FA9]"
@@ -391,7 +391,7 @@ export function NetworkPage({
                           e.preventDefault();
                           onNavigate(`/le-reseau/${nextMember.slug}`);
                         }}
-                        className="group flex items-center justify-between gap-3 border border-slate-200 bg-[#F7F8FA] p-4 text-right transition-colors hover:border-[#074FA9] hover:bg-white"
+                        className="group flex min-h-[56px] items-center justify-between gap-3 border border-slate-200 bg-[#F7F8FA] p-4 text-right transition-colors hover:border-[#074FA9] hover:bg-white"
                       >
                         <div className="min-w-0 flex-1">
                           <span className="block text-[11px] uppercase tracking-wider text-[#4A5060]">
@@ -473,7 +473,7 @@ export function NetworkPage({
         <div className="mx-auto max-w-7xl px-4 py-4 sm:py-5 sm:px-6 lg:px-8 space-y-3 sm:space-y-4">
           <div className="flex flex-col gap-3 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div
-              className="flex flex-wrap gap-1.5"
+              className="-mx-4 px-4 flex flex-nowrap overflow-x-auto no-scrollbar snap-x gap-2 md:mx-0 md:px-0 md:flex-wrap"
               role="group"
               aria-label="Filtrer par catégorie de membre"
             >
@@ -485,7 +485,7 @@ export function NetworkPage({
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`min-h-[40px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 border ${
+                  className={`min-h-[44px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 snap-start border ${
                     selectedCategory === cat
                       ? 'border-[#074FA9] bg-[#074FA9] text-white'
                       : 'border-slate-200 bg-white text-[#4A5060] hover:text-[#090C14]'
@@ -511,7 +511,7 @@ export function NetworkPage({
                   placeholder="Nom, ville, expertise..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="min-h-[42px] sm:min-h-[40px] w-full border border-slate-300 bg-white pl-8 pr-3 py-1.5 text-xs text-[#090C14] focus:border-[#074FA9] focus:outline-none"
+                  className="min-h-[44px] sm:min-h-[40px] w-full border border-slate-300 bg-white pl-8 pr-3 py-1.5 text-base sm:text-xs text-[#090C14] focus:border-[#074FA9] focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:gap-3">
@@ -523,7 +523,7 @@ export function NetworkPage({
                     id="filter-domain"
                     value={selectedDomain}
                     onChange={(e) => setSelectedDomain(e.target.value)}
-                    className="min-h-[42px] sm:min-h-[40px] w-full sm:w-auto border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs text-[#090C14] focus:border-[#074FA9] focus:outline-none"
+                    className="min-h-[44px] sm:min-h-[40px] w-full sm:w-auto border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-base sm:text-xs text-[#090C14] focus:border-[#074FA9] focus:outline-none"
                   >
                     <option value="all">Tous les domaines</option>
                     {data.domains.map((d) => (
@@ -541,7 +541,7 @@ export function NetworkPage({
                     id="filter-expertise"
                     value={selectedExpertise}
                     onChange={(e) => setSelectedExpertise(e.target.value)}
-                    className="min-h-[42px] sm:min-h-[40px] w-full sm:w-auto border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs text-[#090C14] focus:border-[#074FA9] focus:outline-none"
+                    className="min-h-[44px] sm:min-h-[40px] w-full sm:w-auto border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-base sm:text-xs text-[#090C14] focus:border-[#074FA9] focus:outline-none"
                   >
                     <option value="all">Toutes expertises</option>
                     {allExpertises.map((exp) => (
@@ -565,7 +565,7 @@ export function NetworkPage({
       {/* Members Grid */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:px-8">
         {filteredMembers.length === 0 ? (
-          <div className="border border-slate-200 bg-[#F7F8FA] p-10 text-center">
+          <div className="border border-slate-200 bg-[#F7F8FA] p-6 sm:p-10 text-center">
             <p className="font-serif text-lg text-[#090C14]">
               Aucun membre ne correspond aux critères sélectionnés.
             </p>
@@ -577,7 +577,7 @@ export function NetworkPage({
                 setSelectedExpertise('all');
                 setSearchQuery('');
               }}
-              className="mt-4 min-h-[40px] border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+              className="mt-4 min-h-[44px] sm:min-h-[40px] border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-50"
             >
               Réinitialiser les filtres
             </button>
@@ -640,7 +640,7 @@ export function NetworkPage({
                         e.preventDefault();
                         onNavigate(`/le-reseau/${member.slug}`);
                       }}
-                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#074FA9] hover:underline"
+                      className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1 text-xs font-semibold text-[#074FA9] hover:underline"
                     >
                       Profil
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

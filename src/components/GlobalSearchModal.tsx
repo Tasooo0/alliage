@@ -70,13 +70,13 @@ export function GlobalSearchModal({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={labels.search.placeholder}
-            className="min-h-[40px] min-w-0 flex-1 bg-transparent text-sm text-[#090C14] placeholder:text-slate-400 focus:outline-none"
+            className="min-h-[44px] min-w-0 flex-1 bg-transparent text-base sm:text-sm text-[#090C14] placeholder:text-slate-400 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label={labels.search.close}
-            className="inline-flex h-10 w-10 sm:h-9 sm:w-9 shrink-0 items-center justify-center border border-slate-200 text-[#4A5060] hover:bg-[#F7F8FA] hover:text-[#090C14]"
+            className="inline-flex h-11 w-11 sm:h-9 sm:w-9 shrink-0 items-center justify-center border border-slate-200 text-[#4A5060] hover:bg-[#F7F8FA] hover:text-[#090C14]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -106,7 +106,7 @@ export function GlobalSearchModal({
                     key={q.to}
                     type="button"
                     onClick={() => handleSelect(q.to)}
-                    className="flex min-h-[42px] items-center justify-between border border-slate-200 bg-[#F7F8FA] px-3.5 py-2 text-left text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="flex min-h-[44px] items-center justify-between border border-slate-200 bg-[#F7F8FA] px-3.5 py-2 text-left text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <span>{q.label}</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

@@ -158,7 +158,7 @@ export function LegalPage({
                   d’opposition et de suppression de vos données en écrivant à{' '}
                   <a
                     href={`mailto:${data.siteSettings.contactEmail}`}
-                    className="underline text-[#074FA9]"
+                    className="underline text-[#074FA9] break-all"
                   >
                     {data.siteSettings.contactEmail}
                   </a>

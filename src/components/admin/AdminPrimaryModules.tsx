@@ -264,7 +264,7 @@ export function AdminPrimaryModules({
               placeholder="Filtrer une page ou URL..."
               value={pageSearch}
               onChange={(e) => setPageSearch(e.target.value)}
-              className="w-full sm:w-64 border border-slate-300 px-3 py-1.5 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] w-full sm:w-64 border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
             />
           </div>
 
@@ -284,7 +284,7 @@ export function AdminPrimaryModules({
                         setExpandedPageId(isExpanded ? null : p.id)
                       }
                       aria-expanded={isExpanded}
-                      className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                      className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-left"
                     >
                       <ChevronDown
                         className={`h-4 w-4 shrink-0 text-[#4A5060] transition-transform ${
@@ -307,11 +307,11 @@ export function AdminPrimaryModules({
                       </div>
                     </button>
 
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
                       <button
                         type="button"
                         onClick={() => onNavigate(p.slug)}
-                        className="inline-flex items-center gap-1 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                        className="inline-flex min-h-[44px] sm:min-h-[34px] items-center justify-center gap-1 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
                       >
                         <span>Voir</span>
                         <ExternalLink className="h-3 w-3" />
@@ -321,7 +321,7 @@ export function AdminPrimaryModules({
                         onClick={() =>
                           setExpandedPageId(isExpanded ? null : p.id)
                         }
-                        className="border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                        className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
                       >
                         {isExpanded ? 'Réduire' : 'Modifier'}
                       </button>
@@ -334,7 +334,7 @@ export function AdminPrimaryModules({
                             await onDataChanged();
                           }, 'Erreur lors de l’enregistrement de la page.')
                         }
-                        className="bg-[#074FA9] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#053B80]"
+                        className="min-h-[44px] sm:min-h-[34px] bg-[#074FA9] px-3.5 py-1.5 text-xs font-medium text-white hover:bg-[#053B80]"
                       >
                         Enregistrer
                       </button>
@@ -361,7 +361,7 @@ export function AdminPrimaryModules({
                                 ),
                               }))
                             }
-                            className="mt-1 w-full border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                            className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-3 py-1.5 text-base sm:text-xs"
                           />
                         </div>
                         <div>
@@ -381,7 +381,7 @@ export function AdminPrimaryModules({
                                 ),
                               }))
                             }
-                            className="mt-1 w-full border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                            className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-3 py-1.5 text-base sm:text-xs"
                           />
                         </div>
                         <div>
@@ -401,7 +401,7 @@ export function AdminPrimaryModules({
                                 ),
                               }))
                             }
-                            className="mt-1 w-full border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                            className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-3 py-1.5 text-base sm:text-xs"
                           />
                         </div>
                         <div>
@@ -421,7 +421,7 @@ export function AdminPrimaryModules({
                                 ),
                               }))
                             }
-                            className="mt-1 w-full border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                            className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-3 py-1.5 text-base sm:text-xs"
                           />
                         </div>
                       </div>
@@ -462,7 +462,7 @@ export function AdminPrimaryModules({
                                       ),
                                     }))
                                   }
-                                  className="flex-1 border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-[#090C14]"
+                                  className="min-h-[44px] sm:min-h-[36px] flex-1 border border-slate-300 px-2.5 py-1.5 text-base sm:text-xs font-semibold text-[#090C14]"
                                 />
                                 <span className="font-mono text-[10px] text-[#4A5060]">
                                   #{sec.id}
@@ -492,7 +492,7 @@ export function AdminPrimaryModules({
                                     ),
                                   }))
                                 }
-                                className="w-full border border-slate-300 px-3 py-2 text-xs leading-relaxed"
+                                className="w-full border border-slate-300 px-3 py-2 text-base sm:text-xs leading-relaxed"
                               />
                             </div>
                           ))}
@@ -521,7 +521,7 @@ export function AdminPrimaryModules({
             <button
               type="button"
               onClick={() => onNavigate('/nos-actions')}
-              className="inline-flex items-center gap-1 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+              className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
             >
               <span>Voir Nos Actions</span>
               <ExternalLink className="h-3 w-3" />
@@ -551,13 +551,13 @@ export function AdminPrimaryModules({
                           ),
                         }))
                       }
-                      className="min-w-0 flex-1 border border-slate-300 px-2.5 py-1 font-serif text-sm font-semibold text-[#090C14]"
+                      className="min-h-[44px] sm:min-h-[34px] min-w-0 flex-1 border border-slate-300 px-2.5 py-1 font-serif text-base sm:text-sm font-semibold text-[#090C14]"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigate(`/nos-actions?domaine=${dom.id}`)}
-                    className="shrink-0 text-[11px] font-medium text-[#074FA9] hover:underline"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center shrink-0 text-[11px] font-medium text-[#074FA9] hover:underline"
                   >
                     Filtrer ↗
                   </button>
@@ -575,7 +575,7 @@ export function AdminPrimaryModules({
                       ),
                     }))
                   }
-                  className="w-full border border-slate-300 px-2.5 py-1.5 text-xs"
+                  className="w-full border border-slate-300 px-2.5 py-1.5 text-base sm:text-xs"
                 />
                 <div className="space-y-1">
                   <label className="block text-[11px] font-medium text-[#4A5060]">
@@ -591,7 +591,7 @@ export function AdminPrimaryModules({
                         ),
                       }))
                     }
-                    className="w-full border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-2.5 py-1.5 text-base sm:text-xs"
                   >
                     {adminState.media.map((m) => (
                       <option key={m.id} value={m.url}>
@@ -612,7 +612,7 @@ export function AdminPrimaryModules({
                       await onDataChanged();
                     }, 'Erreur lors de la sauvegarde du domaine.')
                   }
-                  className="bg-[#074FA9] px-3.5 py-1.5 text-xs font-medium text-white"
+                  className="min-h-[44px] sm:min-h-[34px] w-full sm:w-auto bg-[#074FA9] px-3.5 py-1.5 text-xs font-medium text-white"
                 >
                   Enregistrer le domaine
                 </button>
@@ -656,7 +656,7 @@ export function AdminPrimaryModules({
                         })
                       }
                       required
-                      className="border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                     />
                     <input
                       type="text"
@@ -668,7 +668,7 @@ export function AdminPrimaryModules({
                         })
                       }
                       required
-                      className="border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                     />
                     <input
                       type="text"
@@ -680,26 +680,26 @@ export function AdminPrimaryModules({
                         })
                       }
                       required
-                      className="border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                     />
                     <div className="sm:col-span-3 flex gap-2">
                       <button
                         type="submit"
-                        className="bg-[#074FA9] px-3 py-1 text-xs text-white"
+                        className="min-h-[44px] sm:min-h-[34px] bg-[#074FA9] px-3 py-1.5 text-xs text-white"
                       >
                         Enregistrer
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingMilestone(null)}
-                        className="border border-slate-300 bg-white px-3 py-1 text-xs"
+                        className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs"
                       >
                         Annuler
                       </button>
                     </div>
                   </form>
                 ) : (
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
                     <div>
                       <span className="font-mono text-xs text-[#074FA9]">
                         {m.date}
@@ -711,7 +711,7 @@ export function AdminPrimaryModules({
                       <button
                         type="button"
                         onClick={() => setEditingMilestone(m)}
-                        className="border border-slate-300 px-2.5 py-1 text-xs hover:bg-slate-50"
+                        className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs hover:bg-slate-50"
                       >
                         Modifier
                       </button>
@@ -725,7 +725,7 @@ export function AdminPrimaryModules({
                             await onDataChanged();
                           }, 'Erreur lors de la suppression du jalon.')
                         }
-                        className="border border-slate-300 px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                        className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                       >
                         Supprimer
                       </button>
@@ -756,7 +756,7 @@ export function AdminPrimaryModules({
                 setNewMilestone({ ...newMilestone, date: e.target.value })
               }
               required
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
             />
             <input
               type="text"
@@ -766,7 +766,7 @@ export function AdminPrimaryModules({
                 setNewMilestone({ ...newMilestone, title: e.target.value })
               }
               required
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
             />
             <input
               type="text"
@@ -779,11 +779,11 @@ export function AdminPrimaryModules({
                 })
               }
               required
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
             />
             <button
               type="submit"
-              className="sm:col-span-3 w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+              className="sm:col-span-3 min-h-[44px] sm:min-h-[38px] w-full sm:w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
             >
               Ajouter un jalon vérifié
             </button>
@@ -811,11 +811,11 @@ export function AdminPrimaryModules({
           <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
             Gestion éditoriale des articles ({adminState.articles.length})
           </h2>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onNavigate('/actualites')}
-              className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-2 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 border border-slate-300 px-3 py-2 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
             >
               <span>Voir Actualités</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -848,7 +848,7 @@ export function AdminPrimaryModules({
                     featured: false,
                   });
                 }}
-                className="bg-[#074FA9] px-4 py-2 text-xs font-medium text-white hover:bg-[#053B80]"
+                className="min-h-[44px] sm:min-h-[36px] bg-[#074FA9] px-4 py-2 text-xs font-medium text-white hover:bg-[#053B80]"
               >
                 Nouvel article
               </button>
@@ -876,18 +876,18 @@ export function AdminPrimaryModules({
           />
         ) : (
           <>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-2">
               <input
                 type="search"
                 placeholder="Rechercher un article..."
                 value={articleSearch}
                 onChange={(e) => setArticleSearch(e.target.value)}
-                className="flex-1 min-w-[200px] border border-slate-300 px-3 py-1.5 text-xs"
+                className="min-h-[44px] sm:min-h-[36px] w-full sm:flex-1 sm:min-w-[200px] border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
               />
               <select
                 value={articleFilterStatus}
                 onChange={(e) => setArticleFilterStatus(e.target.value)}
-                className="border border-slate-300 px-3 py-1.5 text-xs"
+                className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
               >
                 <option value="Tous">Tous les statuts</option>
                 <option value="published">Publiés</option>
@@ -947,7 +947,7 @@ export function AdminPrimaryModules({
                       <button
                         type="button"
                         onClick={() => onNavigate(`/actualites/${art.slug}`)}
-                        className="inline-flex items-center gap-1 border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                        className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 border border-slate-300 px-3 sm:px-2.5 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
                       >
                         <span>Voir</span>
                         <ExternalLink className="h-3 w-3" />
@@ -956,7 +956,7 @@ export function AdminPrimaryModules({
                     <button
                       type="button"
                       onClick={() => setEditingArticle(art)}
-                      className="border border-slate-300 px-3 py-1.5 text-xs font-medium"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1.5 text-xs font-medium"
                     >
                       Modifier
                     </button>
@@ -977,7 +977,7 @@ export function AdminPrimaryModules({
                               await onDataChanged();
                             }, 'Erreur lors du changement de statut.')
                           }
-                          className="border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9]"
+                          className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9]"
                         >
                           {art.status === 'published' ? 'Dépublier' : 'Publier'}
                         </button>
@@ -991,7 +991,7 @@ export function AdminPrimaryModules({
                               await onDataChanged();
                             }, 'Erreur lors de la suppression de l’article.')
                           }
-                          className="border border-slate-300 px-3 py-1.5 text-xs text-[#C40406]"
+                          className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1.5 text-xs text-[#C40406]"
                         >
                           Supprimer
                         </button>
@@ -1018,7 +1018,7 @@ export function AdminPrimaryModules({
           <button
             type="button"
             onClick={() => onNavigate('/actualites')}
-            className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+            className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
           >
             <span>Voir Actualités</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -1054,7 +1054,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     required
-                    className="border border-slate-300 bg-white px-2.5 py-1.5 text-xs flex-1"
+                    className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs flex-1"
                   />
                   <input
                     type="text"
@@ -1065,19 +1065,19 @@ export function AdminPrimaryModules({
                         description: e.target.value,
                       })
                     }
-                    className="border border-slate-300 bg-white px-2.5 py-1.5 text-xs flex-1"
+                    className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs flex-1"
                   />
                   <div className="flex gap-2">
                     <button
                       type="submit"
-                      className="bg-[#074FA9] px-3 py-1.5 text-xs text-white"
+                      className="min-h-[44px] sm:min-h-[34px] bg-[#074FA9] px-3 py-1.5 text-xs text-white"
                     >
                       Enregistrer
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingCategory(null)}
-                      className="border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs"
                     >
                       Annuler
                     </button>
@@ -1095,7 +1095,7 @@ export function AdminPrimaryModules({
                     <button
                       type="button"
                       onClick={() => setEditingCategory(c)}
-                      className="border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs font-medium hover:bg-slate-50"
                     >
                       Modifier
                     </button>
@@ -1109,7 +1109,7 @@ export function AdminPrimaryModules({
                           await onDataChanged();
                         }, 'Erreur lors de la suppression de la catégorie.')
                       }
-                      className="border border-slate-300 px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                     >
                       Supprimer
                     </button>
@@ -1140,7 +1140,7 @@ export function AdminPrimaryModules({
               setNewCategory({ ...newCategory, name: e.target.value })
             }
             required
-            className="border border-slate-300 px-3 py-2 text-xs flex-1"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs flex-1"
           />
           <input
             type="text"
@@ -1149,11 +1149,11 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewCategory({ ...newCategory, description: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs flex-1"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs flex-1"
           />
           <button
             type="submit"
-            className="bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+            className="min-h-[44px] sm:min-h-[36px] bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
           >
             Ajouter
           </button>
@@ -1193,7 +1193,7 @@ export function AdminPrimaryModules({
                       setEditingAuthor({ ...editingAuthor, name: e.target.value })
                     }
                     required
-                    className="border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                   <input
                     type="text"
@@ -1201,7 +1201,7 @@ export function AdminPrimaryModules({
                     onChange={(e) =>
                       setEditingAuthor({ ...editingAuthor, role: e.target.value })
                     }
-                    className="border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                   <input
                     type="text"
@@ -1209,19 +1209,19 @@ export function AdminPrimaryModules({
                     onChange={(e) =>
                       setEditingAuthor({ ...editingAuthor, bio: e.target.value })
                     }
-                    className="border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                   <div className="sm:col-span-3 flex gap-2">
                     <button
                       type="submit"
-                      className="bg-[#074FA9] px-3 py-1.5 text-xs text-white"
+                      className="min-h-[44px] sm:min-h-[34px] bg-[#074FA9] px-3 py-1.5 text-xs text-white"
                     >
                       Enregistrer
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingAuthor(null)}
-                      className="border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs"
                     >
                       Annuler
                     </button>
@@ -1242,7 +1242,7 @@ export function AdminPrimaryModules({
                     <button
                       type="button"
                       onClick={() => setEditingAuthor(a)}
-                      className="border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs font-medium hover:bg-slate-50"
                     >
                       Modifier
                     </button>
@@ -1256,7 +1256,7 @@ export function AdminPrimaryModules({
                           await onDataChanged();
                         }, 'Erreur lors de la suppression de l’auteur.')
                       }
-                      className="border border-slate-300 px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                     >
                       Supprimer
                     </button>
@@ -1287,7 +1287,7 @@ export function AdminPrimaryModules({
               setNewAuthor({ ...newAuthor, name: e.target.value })
             }
             required
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <input
             type="text"
@@ -1296,7 +1296,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewAuthor({ ...newAuthor, role: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <input
             type="text"
@@ -1305,11 +1305,11 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewAuthor({ ...newAuthor, bio: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <button
             type="submit"
-            className="w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+            className="min-h-[44px] sm:min-h-[38px] w-full sm:w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
           >
             Ajouter un auteur
           </button>
@@ -1340,25 +1340,25 @@ export function AdminPrimaryModules({
           <button
             type="button"
             onClick={() => onNavigate('/le-reseau')}
-            className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+            className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
           >
             <span>Voir Le Réseau</span>
             <ExternalLink className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap gap-2">
           <input
             type="search"
             placeholder="Rechercher un membre, ville, titre..."
             value={memberSearch}
             onChange={(e) => setMemberSearch(e.target.value)}
-            className="flex-1 min-w-[200px] border border-slate-300 px-3 py-1.5 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] w-full sm:flex-1 sm:min-w-[200px] border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
           />
           <select
             value={memberCatFilter}
             onChange={(e) => setMemberCatFilter(e.target.value)}
-            className="border border-slate-300 px-3 py-1.5 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
           >
             <option value="Tous">Toutes catégories</option>
             <option value="Président d'honneur">Président d’honneur</option>
@@ -1403,7 +1403,7 @@ export function AdminPrimaryModules({
                     }
                     required
                     placeholder="Nom complet *"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <select
                     value={editingMember.category}
@@ -1413,7 +1413,7 @@ export function AdminPrimaryModules({
                         category: e.target.value as MemberCategory,
                       })
                     }
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   >
                     <option value="Membre actif">Membre actif</option>
                     <option value="Membre contributeur">
@@ -1434,7 +1434,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Titre professionnel"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <input
                     type="text"
@@ -1446,7 +1446,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Rôle au sein d’ALLIAGE"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <input
                     type="text"
@@ -1458,7 +1458,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Ville(s)"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <select
                     value={editingMember.domainId}
@@ -1468,7 +1468,7 @@ export function AdminPrimaryModules({
                         domainId: e.target.value as ActionDomainId,
                       })
                     }
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   >
                     {domainOptions.map((dom) => (
                       <option key={dom.id} value={dom.id}>
@@ -1486,7 +1486,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Expertises (séparées par virgules)"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <select
                     value={editingMember.photoUrl || ''}
@@ -1496,7 +1496,7 @@ export function AdminPrimaryModules({
                         photoUrl: e.target.value || undefined,
                       })
                     }
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   >
                     <option value="">Aucune photo (monogramme)</option>
                     {adminState.media.map((med) => (
@@ -1515,7 +1515,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Courte biographie"
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <textarea
                     rows={3}
@@ -1527,19 +1527,19 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Biographie complète (fiche détaillée)"
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <div className="sm:col-span-2 flex gap-2 justify-end">
                     <button
                       type="button"
                       onClick={() => setEditingMember(null)}
-                      className="border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs"
                     >
                       Annuler
                     </button>
                     <button
                       type="submit"
-                      className="bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white"
+                      className="min-h-[44px] sm:min-h-[34px] bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white"
                     >
                       Enregistrer
                     </button>
@@ -1564,7 +1564,7 @@ export function AdminPrimaryModules({
                     <button
                       type="button"
                       onClick={() => onNavigate(`/le-reseau/${m.slug}`)}
-                      className="inline-flex items-center gap-1 border border-slate-300 px-2.5 py-1 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                      className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1 border border-slate-300 px-3 sm:px-2.5 py-1 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
                     >
                       <span>Voir fiche</span>
                       <ExternalLink className="h-3 w-3" />
@@ -1577,7 +1577,7 @@ export function AdminPrimaryModules({
                           expertiseText: m.expertise.join(', '),
                         })
                       }
-                      className="border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs font-medium hover:bg-slate-50"
                     >
                       Modifier
                     </button>
@@ -1591,7 +1591,7 @@ export function AdminPrimaryModules({
                           await onDataChanged();
                         }, 'Erreur lors du retrait du membre.')
                       }
-                      className="border border-slate-300 px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                     >
                       Supprimer
                     </button>
@@ -1637,7 +1637,7 @@ export function AdminPrimaryModules({
               setNewMember({ ...newMember, fullName: e.target.value })
             }
             required
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <select
             value={newMember.category}
@@ -1647,7 +1647,7 @@ export function AdminPrimaryModules({
                 category: e.target.value as MemberCategory,
               })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           >
             <option value="Membre actif">Membre actif</option>
             <option value="Membre contributeur">Membre contributeur</option>
@@ -1661,7 +1661,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewMember({ ...newMember, title: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <input
             type="text"
@@ -1670,7 +1670,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewMember({ ...newMember, roleInAlliage: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <input
             type="text"
@@ -1679,7 +1679,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewMember({ ...newMember, city: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <select
             value={newMember.domainId}
@@ -1689,7 +1689,7 @@ export function AdminPrimaryModules({
                 domainId: e.target.value as ActionDomainId,
               })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           >
             {domainOptions.map((dom) => (
               <option key={dom.id} value={dom.id}>
@@ -1704,14 +1704,14 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewMember({ ...newMember, expertise: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <select
             value={newMember.photoUrl}
             onChange={(e) =>
               setNewMember({ ...newMember, photoUrl: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           >
             <option value="">Aucune photo (monogramme)</option>
             {adminState.media.map((med) => (
@@ -1727,11 +1727,11 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewMember({ ...newMember, shortBio: e.target.value })
             }
-            className="sm:col-span-2 border border-slate-300 px-3 py-2 text-xs"
+            className="sm:col-span-2 border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <button
             type="submit"
-            className="w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+            className="min-h-[44px] sm:min-h-[38px] w-full sm:w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
           >
             Enregistrer le membre
           </button>
@@ -1752,11 +1752,11 @@ export function AdminPrimaryModules({
           <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
             Actions et projets ({adminState.actions.length})
           </h2>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <select
               value={actionDomainFilter}
               onChange={(e) => setActionDomainFilter(e.target.value)}
-              className="border border-slate-300 px-3 py-1.5 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] flex-1 sm:flex-initial border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
             >
               <option value="Tous">Tous les domaines</option>
               {domainOptions.map((dom) => (
@@ -1768,7 +1768,7 @@ export function AdminPrimaryModules({
             <button
               type="button"
               onClick={() => onNavigate('/nos-actions')}
-              className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
             >
               <span>Voir Nos Actions</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -1816,7 +1816,7 @@ export function AdminPrimaryModules({
                     }
                     required
                     placeholder="Titre *"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <select
                     value={editingAction.domainId}
@@ -1826,7 +1826,7 @@ export function AdminPrimaryModules({
                         domainId: e.target.value as ActionDomainId,
                       })
                     }
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   >
                     {domainOptions.map((dom) => (
                       <option key={dom.id} value={dom.id}>
@@ -1844,7 +1844,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Date"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <input
                     type="text"
@@ -1856,7 +1856,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Lieu"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <select
                     value={editingAction.imageUrl}
@@ -1866,7 +1866,7 @@ export function AdminPrimaryModules({
                         imageUrl: e.target.value,
                       })
                     }
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   >
                     <option value="">Visuel par défaut</option>
                     {adminState.media.map((med) => (
@@ -1893,7 +1893,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Résumé"
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <textarea
                     rows={3}
@@ -1905,7 +1905,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Description détaillée"
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <textarea
                     rows={2}
@@ -1917,7 +1917,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Objectifs (un par ligne)"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <input
                     type="text"
@@ -1929,7 +1929,7 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Participants (séparés par virgules)"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <textarea
                     rows={2}
@@ -1941,19 +1941,19 @@ export function AdminPrimaryModules({
                       })
                     }
                     placeholder="Résultats / Retombées"
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 min-h-[44px] sm:min-h-[36px] border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                   <div className="sm:col-span-2 flex gap-2 justify-end">
                     <button
                       type="button"
                       onClick={() => setEditingAction(null)}
-                      className="border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs"
                     >
                       Annuler
                     </button>
                     <button
                       type="submit"
-                      className="bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white"
+                      className="min-h-[44px] sm:min-h-[34px] bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white"
                     >
                       Enregistrer
                     </button>
@@ -1973,7 +1973,7 @@ export function AdminPrimaryModules({
                     <button
                       type="button"
                       onClick={() => onNavigate(`/nos-actions/${a.slug}`)}
-                      className="inline-flex items-center gap-1 border border-slate-300 px-2.5 py-1 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                      className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1 border border-slate-300 px-3 sm:px-2.5 py-1 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
                     >
                       <span>Voir action</span>
                       <ExternalLink className="h-3 w-3" />
@@ -1987,7 +1987,7 @@ export function AdminPrimaryModules({
                           participantsText: a.participants.join(', '),
                         })
                       }
-                      className="border border-slate-300 px-2.5 py-1 text-xs font-medium hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs font-medium hover:bg-slate-50"
                     >
                       Modifier
                     </button>
@@ -2001,7 +2001,7 @@ export function AdminPrimaryModules({
                           await onDataChanged();
                         }, 'Erreur lors de la suppression de l’action.')
                       }
-                      className="border border-slate-300 px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[32px] border border-slate-300 px-3 sm:px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                     >
                       Supprimer
                     </button>
@@ -2057,7 +2057,7 @@ export function AdminPrimaryModules({
               setNewAction({ ...newAction, title: e.target.value })
             }
             required
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <input
             type="text"
@@ -2066,7 +2066,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewAction({ ...newAction, date: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <input
             type="text"
@@ -2075,7 +2075,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewAction({ ...newAction, location: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <select
             value={newAction.domainId}
@@ -2085,7 +2085,7 @@ export function AdminPrimaryModules({
                 domainId: e.target.value as ActionDomainId,
               })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           >
             {domainOptions.map((dom) => (
               <option key={dom.id} value={dom.id}>
@@ -2098,7 +2098,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewAction({ ...newAction, imageUrl: e.target.value })
             }
-            className="sm:col-span-2 border border-slate-300 px-3 py-2 text-xs"
+            className="sm:col-span-2 min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           >
             <option value="">Visuel par défaut</option>
             {adminState.media.map((med) => (
@@ -2114,7 +2114,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewAction({ ...newAction, summary: e.target.value })
             }
-            className="sm:col-span-2 border border-slate-300 px-3 py-2 text-xs"
+            className="sm:col-span-2 min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <textarea
             rows={2}
@@ -2123,7 +2123,7 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewAction({ ...newAction, objectivesText: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <input
             type="text"
@@ -2132,11 +2132,11 @@ export function AdminPrimaryModules({
             onChange={(e) =>
               setNewAction({ ...newAction, participantsText: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
           />
           <button
             type="submit"
-            className="w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+            className="min-h-[44px] sm:min-h-[38px] w-full sm:w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
           >
             Ajouter l’action
           </button>

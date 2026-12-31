@@ -151,7 +151,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
 
           {/* Application Form */}
           <div className="lg:col-span-7">
-            <div className="border border-slate-200 bg-[#F7F8FA] p-5 sm:p-8">
+            <div className="border border-slate-200 bg-[#F7F8FA] p-4 sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
                 Formulaire de candidature
               </h2>
@@ -184,7 +184,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.fullName && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -204,7 +204,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.email && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -227,7 +227,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.city && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -247,7 +247,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                       type="text"
                       value={activity}
                       onChange={(e) => setActivity(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.activity && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -271,7 +271,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                       value={expertise}
                       onChange={(e) => setExpertise(e.target.value)}
                       placeholder="Ex. Culture, Santé, Droit, Tech..."
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.expertise && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -292,7 +292,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                       value={availability}
                       onChange={(e) => setAvailability(e.target.value)}
                       placeholder="Ex. 2 à 4h / semaine"
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.availability && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -314,7 +314,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                     rows={4}
                     value={motivation}
                     onChange={(e) => setMotivation(e.target.value)}
-                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                   />
                   {errors.motivation && (
                     <p className="mt-1 text-xs text-[#C40406]">
@@ -335,7 +335,7 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                     rows={3}
                     value={contribution}
                     onChange={(e) => setContribution(e.target.value)}
-                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                   />
                   {errors.contribution && (
                     <p className="mt-1 text-xs text-[#C40406]">
@@ -344,12 +344,12 @@ export function JoinPage({ data, onNavigate }: JoinPageProps) {
                   )}
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-[#4A5060] cursor-pointer">
+                <label className="flex min-h-[44px] py-1 items-start gap-2.5 text-xs text-[#4A5060] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={consentPrivacy}
                     onChange={(e) => setConsentPrivacy(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-[#074FA9]"
+                    className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 shrink-0 accent-[#074FA9]"
                   />
                   <span>
                     J’accepte que mes données soient traitées par ALLIAGE pour

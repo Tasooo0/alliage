@@ -115,10 +115,10 @@ export function ContactPage({ data, onNavigate }: ContactPageProps) {
               <div className="mt-4 space-y-3 text-sm text-[#090C14]">
                 <a
                   href={`mailto:${data.siteSettings.contactEmail}`}
-                  className="flex items-center gap-2.5 hover:text-[#074FA9]"
+                  className="flex min-h-[44px] sm:min-h-0 items-center gap-2.5 hover:text-[#074FA9] break-all"
                 >
-                  <Mail className="h-4 w-4 text-[#4A5060]" />
-                  {data.siteSettings.contactEmail}
+                  <Mail className="h-4 w-4 shrink-0 text-[#4A5060]" />
+                  <span>{data.siteSettings.contactEmail}</span>
                 </a>
                 <p className="flex items-center gap-2.5 tabular-nums">
                   <Phone className="h-4 w-4 text-[#4A5060]" />
@@ -155,7 +155,7 @@ export function ContactPage({ data, onNavigate }: ContactPageProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="border border-slate-200 bg-[#F7F8FA] p-5 sm:p-8">
+            <div className="border border-slate-200 bg-[#F7F8FA] p-4 sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
                 Envoyer un message
               </h2>
@@ -183,7 +183,7 @@ export function ContactPage({ data, onNavigate }: ContactPageProps) {
                       type="text"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.name && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -203,7 +203,7 @@ export function ContactPage({ data, onNavigate }: ContactPageProps) {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.email && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -225,7 +225,7 @@ export function ContactPage({ data, onNavigate }: ContactPageProps) {
                     type="text"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                   />
                   {errors.subject && (
                     <p className="mt-1 text-xs text-[#C40406]">
@@ -246,7 +246,7 @@ export function ContactPage({ data, onNavigate }: ContactPageProps) {
                     rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                   />
                   {errors.message && (
                     <p className="mt-1 text-xs text-[#C40406]">
@@ -255,12 +255,12 @@ export function ContactPage({ data, onNavigate }: ContactPageProps) {
                   )}
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-[#4A5060] cursor-pointer">
+                <label className="flex min-h-[44px] py-1 items-start gap-2.5 text-xs text-[#4A5060] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={consentPrivacy}
                     onChange={(e) => setConsentPrivacy(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-[#074FA9]"
+                    className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 shrink-0 accent-[#074FA9]"
                   />
                   <span>
                     J’accepte que mes informations soient traitées pour répondre

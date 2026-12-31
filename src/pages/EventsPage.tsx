@@ -127,7 +127,7 @@ export function EventsPage({
               e.preventDefault();
               onNavigate('/evenements');
             }}
-            className="inline-flex min-h-[36px] items-center gap-2 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
+            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Retour aux événements
@@ -154,7 +154,7 @@ export function EventsPage({
               <button
                 type="button"
                 onClick={() => downloadEventCalendarFile(evt)}
-                className="inline-flex min-h-[40px] items-center gap-2 border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                className="inline-flex min-h-[44px] sm:min-h-[40px] items-center gap-2 border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
               >
                 <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
                 Ajouter à mon agenda (.ics)
@@ -164,7 +164,7 @@ export function EventsPage({
                   href={evt.registrationUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[40px] items-center bg-[#074FA9] px-5 py-2 text-xs font-medium text-white hover:bg-[#053B80]"
+                  className="inline-flex min-h-[44px] sm:min-h-[40px] items-center bg-[#074FA9] px-5 py-2 text-xs font-medium text-white hover:bg-[#053B80]"
                 >
                   S’inscrire à l’événement
                 </a>
@@ -302,7 +302,7 @@ export function EventsPage({
               e.preventDefault();
               onNavigate(`/evenements/${evt.slug}`);
             }}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#074FA9] hover:underline"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-medium text-[#074FA9] hover:underline"
           >
             Voir la fiche
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -312,7 +312,7 @@ export function EventsPage({
             <button
               type="button"
               onClick={() => downloadEventCalendarFile(evt)}
-              className="inline-flex min-h-[36px] items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+              className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
             >
               <CalendarPlus className="h-3.5 w-3.5" aria-hidden="true" />
               Agenda (.ics)
@@ -322,7 +322,7 @@ export function EventsPage({
                 href={evt.registrationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[36px] items-center bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#053B80]"
+                className="inline-flex min-h-[44px] sm:min-h-[36px] items-center bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#053B80]"
               >
                 S’inscrire
               </a>
@@ -370,11 +370,11 @@ export function EventsPage({
       {/* Filter Tabs + Type filter */}
       <section className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div className="inline-flex self-start border border-slate-200 bg-[#F7F8FA] p-1">
+          <div className="inline-flex w-full sm:w-auto self-start border border-slate-200 bg-[#F7F8FA] p-1">
             <button
               type="button"
               onClick={() => setFilter('upcoming')}
-              className={`min-h-[38px] px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`flex-1 sm:flex-initial min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 filter === 'upcoming'
                   ? 'bg-[#074FA9] text-white'
                   : 'text-[#4A5060] hover:text-[#090C14]'
@@ -385,7 +385,7 @@ export function EventsPage({
             <button
               type="button"
               onClick={() => setFilter('past')}
-              className={`min-h-[38px] px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              className={`flex-1 sm:flex-initial min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                 filter === 'past'
                   ? 'bg-[#074FA9] text-white'
                   : 'text-[#4A5060] hover:text-[#090C14]'
@@ -405,7 +405,7 @@ export function EventsPage({
               onChange={(e) =>
                 setSelectedType(e.target.value as 'Tous' | AlliageEvent['type'])
               }
-              className="min-h-[40px] w-full sm:w-auto border border-slate-300 bg-white px-3 py-1.5 text-xs text-[#090C14] focus:border-[#074FA9] focus:outline-none"
+              className="min-h-[44px] sm:min-h-[40px] w-full sm:w-auto border border-slate-300 bg-white px-3 py-1.5 text-base sm:text-xs text-[#090C14] focus:border-[#074FA9] focus:outline-none"
             >
               {EVENT_TYPES.map((t) => (
                 <option key={t} value={t}>
@@ -471,14 +471,14 @@ export function EventsPage({
             )}
           </div>
         ) : shown.length === 0 ? (
-          <div className="border border-slate-200 bg-[#F7F8FA] p-10 text-center">
+          <div className="border border-slate-200 bg-[#F7F8FA] p-6 sm:p-10 text-center">
             <p className="font-serif text-lg text-[#090C14]">
               Aucun événement passé ne correspond à ce format.
             </p>
             <button
               type="button"
               onClick={() => setSelectedType('Tous')}
-              className="mt-4 min-h-[40px] border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+              className="mt-4 min-h-[44px] sm:min-h-[40px] border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-50"
             >
               Réinitialiser le filtre
             </button>

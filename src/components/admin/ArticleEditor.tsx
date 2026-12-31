@@ -442,7 +442,7 @@ export function ArticleEditor({
             <button
               type="button"
               onClick={() => setViewMode('edit')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium ${
+              className={`inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 px-3 sm:px-2.5 py-1.5 text-xs font-medium ${
                 viewMode === 'edit'
                   ? 'bg-[#074FA9] text-white'
                   : 'text-[#4A5060] hover:text-[#090C14]'
@@ -454,7 +454,7 @@ export function ArticleEditor({
             <button
               type="button"
               onClick={() => setViewMode('split')}
-              className={`hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border-x border-slate-300 ${
+              className={`hidden xl:inline-flex min-h-[34px] items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium border-x border-slate-300 ${
                 viewMode === 'split'
                   ? 'bg-[#074FA9] text-white'
                   : 'text-[#4A5060] hover:text-[#090C14]'
@@ -466,7 +466,7 @@ export function ArticleEditor({
             <button
               type="button"
               onClick={() => setViewMode('preview')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium ${
+              className={`inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 px-3 sm:px-2.5 py-1.5 text-xs font-medium ${
                 viewMode === 'preview'
                   ? 'bg-[#074FA9] text-white'
                   : 'text-[#4A5060] hover:text-[#090C14]'
@@ -480,7 +480,7 @@ export function ArticleEditor({
           <button
             type="button"
             onClick={onCancel}
-            className="border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+            className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
           >
             Annuler
           </button>
@@ -547,7 +547,7 @@ export function ArticleEditor({
                     onChange={(e) =>
                       onChange({ ...article, subtitle: e.target.value })
                     }
-                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-xs focus:border-[#074FA9] focus:outline-none"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-xs focus:border-[#074FA9] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -569,7 +569,7 @@ export function ArticleEditor({
                         slug: sanitizeSlug(e.target.value),
                       });
                     }}
-                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 font-mono text-xs text-[#074FA9] focus:border-[#074FA9] focus:outline-none"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-3 py-2 font-mono text-base sm:text-xs text-[#074FA9] focus:border-[#074FA9] focus:outline-none"
                   />
                 </div>
               </div>
@@ -589,16 +589,16 @@ export function ArticleEditor({
                   onChange={(e) =>
                     onChange({ ...article, excerpt: e.target.value })
                   }
-                  className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:outline-none"
+                  className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:outline-none"
                 />
               </div>
             </div>
 
             {/* Rich Content Editor + Toolbar */}
             <div className="border border-slate-200 bg-white">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#F7F8FA] px-3 py-2">
+              <div className="border-b border-slate-200 bg-[#F7F8FA] px-3 py-2 space-y-2 md:space-y-0 md:flex md:flex-wrap md:items-center md:justify-between md:gap-2">
                 <div
-                  className="flex flex-wrap items-center gap-1"
+                  className="-mx-3 px-3 flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-1.5 md:mx-0 md:px-0 md:flex-wrap"
                   role="toolbar"
                   aria-label="Outils de mise en forme du contenu"
                 >
@@ -607,7 +607,7 @@ export function ArticleEditor({
                     title="Grand titre (H1)"
                     aria-label="Grand titre H1"
                     onClick={() => runToolbarAction('h1')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Heading1 className="h-4 w-4" />
                   </button>
@@ -616,7 +616,7 @@ export function ArticleEditor({
                     title="Titre de section (H2)"
                     aria-label="Titre de section H2"
                     onClick={() => runToolbarAction('h2')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Heading2 className="h-4 w-4" />
                   </button>
@@ -625,7 +625,7 @@ export function ArticleEditor({
                     title="Sous-titre (H3)"
                     aria-label="Sous-titre H3"
                     onClick={() => runToolbarAction('h3')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Heading3 className="h-4 w-4" />
                   </button>
@@ -634,19 +634,19 @@ export function ArticleEditor({
                     title="Intertitre (H4)"
                     aria-label="Intertitre H4"
                     onClick={() => runToolbarAction('h4')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Heading4 className="h-4 w-4" />
                   </button>
 
-                  <span className="mx-1 h-5 w-px bg-slate-300" aria-hidden="true" />
+                  <span className="mx-1 h-5 w-px shrink-0 bg-slate-300" aria-hidden="true" />
 
                   <button
                     type="button"
                     title="Gras (Ctrl+B)"
                     aria-label="Mettre en gras"
                     onClick={() => runToolbarAction('bold')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Bold className="h-3.5 w-3.5" />
                   </button>
@@ -655,7 +655,7 @@ export function ArticleEditor({
                     title="Italique (Ctrl+I)"
                     aria-label="Mettre en italique"
                     onClick={() => runToolbarAction('italic')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Italic className="h-3.5 w-3.5" />
                   </button>
@@ -664,19 +664,19 @@ export function ArticleEditor({
                     title="Insérer un lien"
                     aria-label="Insérer un lien"
                     onClick={() => runToolbarAction('link')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Link2 className="h-3.5 w-3.5" />
                   </button>
 
-                  <span className="mx-1 h-5 w-px bg-slate-300" aria-hidden="true" />
+                  <span className="mx-1 h-5 w-px shrink-0 bg-slate-300" aria-hidden="true" />
 
                   <button
                     type="button"
                     title="Liste à puces"
                     aria-label="Liste à puces"
                     onClick={() => runToolbarAction('ul')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <List className="h-3.5 w-3.5" />
                   </button>
@@ -685,7 +685,7 @@ export function ArticleEditor({
                     title="Liste numérotée"
                     aria-label="Liste numérotée"
                     onClick={() => runToolbarAction('ol')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <ListOrdered className="h-3.5 w-3.5" />
                   </button>
@@ -694,7 +694,7 @@ export function ArticleEditor({
                     title="Citation"
                     aria-label="Insérer une citation"
                     onClick={() => runToolbarAction('quote')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Quote className="h-3.5 w-3.5" />
                   </button>
@@ -703,7 +703,7 @@ export function ArticleEditor({
                     title="Encadré À retenir"
                     aria-label="Insérer un encadré À retenir"
                     onClick={() => runToolbarAction('callout')}
-                    className="inline-flex h-8 items-center gap-1 border border-slate-200 bg-white px-2 text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 md:h-8 shrink-0 items-center gap-1 border border-slate-200 bg-white px-2.5 md:px-2 text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Sparkles className="h-3.5 w-3.5 text-[#074FA9]" />
                     <span>Encadré</span>
@@ -713,12 +713,12 @@ export function ArticleEditor({
                     title="Ligne de séparation"
                     aria-label="Insérer une ligne de séparation"
                     onClick={() => runToolbarAction('divider')}
-                    className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+                    className="inline-flex h-10 w-10 md:h-8 md:w-8 shrink-0 items-center justify-center border border-slate-200 bg-white text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
 
-                  <span className="mx-1 h-5 w-px bg-slate-300" aria-hidden="true" />
+                  <span className="mx-1 h-5 w-px shrink-0 bg-slate-300" aria-hidden="true" />
 
                   <button
                     type="button"
@@ -726,7 +726,7 @@ export function ArticleEditor({
                       saveSelectionSnapshot();
                       setMediaModalTarget('inline');
                     }}
-                    className="inline-flex h-8 items-center gap-1.5 border border-[#074FA9] bg-[#074FA9] px-2.5 text-xs font-medium text-white hover:bg-[#053B80]"
+                    className="inline-flex h-10 md:h-8 shrink-0 items-center gap-1.5 border border-[#074FA9] bg-[#074FA9] px-3 md:px-2.5 text-xs font-medium text-white hover:bg-[#053B80]"
                   >
                     <ImagePlus className="h-3.5 w-3.5" />
                     <span>Photo dans le texte</span>
@@ -736,7 +736,7 @@ export function ArticleEditor({
                 <button
                   type="button"
                   onClick={applyEditorialTemplate}
-                  className="inline-flex h-8 items-center gap-1 border border-slate-300 bg-white px-2.5 text-[11px] font-medium text-[#4A5060] hover:border-[#074FA9] hover:text-[#074FA9]"
+                  className="inline-flex min-h-[40px] md:min-h-[32px] shrink-0 items-center gap-1 border border-slate-300 bg-white px-2.5 text-[11px] font-medium text-[#4A5060] hover:border-[#074FA9] hover:text-[#074FA9]"
                 >
                   <FilePlus2 className="h-3.5 w-3.5" />
                   <span>Modèle structuré</span>
@@ -771,7 +771,7 @@ export function ArticleEditor({
                   onChange({ ...article, content: e.target.value })
                 }
                 placeholder="Rédigez votre article avec la barre ci-dessus (# H1, ## H2, ### H3, photos, citations, listes, encadrés)..."
-                className="w-full px-4 py-3 font-mono text-xs leading-relaxed text-[#090C14] focus:outline-none"
+                className="w-full px-3 sm:px-4 py-3 font-mono text-base sm:text-xs leading-relaxed text-[#090C14] focus:outline-none"
               />
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-[#F7F8FA] px-3 py-2 text-[11px] text-[#4A5060]">
@@ -809,7 +809,7 @@ export function ArticleEditor({
                         .filter(Boolean),
                     })
                   }
-                  className="mt-1 w-full border border-slate-300 px-3 py-2 text-xs focus:border-[#074FA9] focus:outline-none"
+                  className="mt-1 w-full border border-slate-300 px-3 py-2 text-base sm:text-xs focus:border-[#074FA9] focus:outline-none"
                 />
               </div>
 
@@ -835,7 +835,7 @@ export function ArticleEditor({
                       onChange={(e) =>
                         onChange({ ...article, seoTitle: e.target.value })
                       }
-                      className="mt-1 w-full border border-slate-300 px-3 py-1.5 text-xs"
+                      className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
                     />
                   </div>
                   <div>
@@ -855,7 +855,7 @@ export function ArticleEditor({
                       onChange={(e) =>
                         onChange({ ...article, seoDescription: e.target.value })
                       }
-                      className="mt-1 w-full border border-slate-300 px-3 py-1.5 text-xs"
+                      className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -875,7 +875,7 @@ export function ArticleEditor({
                       onChange={(e) =>
                         onChange({ ...article, canonicalUrl: e.target.value })
                       }
-                      className="mt-1 w-full border border-slate-300 px-3 py-1.5 font-mono text-xs text-[#074FA9]"
+                      className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-3 py-1.5 font-mono text-base sm:text-xs text-[#074FA9]"
                     />
                   </div>
                 </div>
@@ -946,12 +946,12 @@ export function ArticleEditor({
                   }}
                 />
 
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2">
                   <button
                     type="button"
                     disabled={uploadingMedia}
                     onClick={() => coverFileInputRef.current?.click()}
-                    className="inline-flex min-h-[36px] items-center justify-center gap-1.5 border border-[#074FA9] bg-[#074FA9] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-[#053B80] disabled:opacity-60"
+                    className="inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center gap-1.5 border border-[#074FA9] bg-[#074FA9] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-[#053B80] disabled:opacity-60"
                   >
                     <Upload className="h-3.5 w-3.5" />
                     <span>{uploadingMedia ? 'Import...' : 'Importer photo'}</span>
@@ -959,7 +959,7 @@ export function ArticleEditor({
                   <button
                     type="button"
                     onClick={() => setMediaModalTarget('cover')}
-                    className="inline-flex min-h-[36px] items-center justify-center gap-1.5 border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-[#090C14] hover:border-[#074FA9]"
+                    className="inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center gap-1.5 border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-[#090C14] hover:border-[#074FA9]"
                   >
                     <ImagePlus className="h-3.5 w-3.5" />
                     <span>Médiathèque ({media.length})</span>
@@ -981,7 +981,7 @@ export function ArticleEditor({
                     onChange={(e) =>
                       onChange({ ...article, imageUrl: e.target.value })
                     }
-                    className="mt-1 w-full border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                 </div>
 
@@ -1000,7 +1000,7 @@ export function ArticleEditor({
                     onChange={(e) =>
                       onChange({ ...article, imageAlt: e.target.value })
                     }
-                    className="mt-1 w-full border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                 </div>
 
@@ -1019,7 +1019,7 @@ export function ArticleEditor({
                     onChange={(e) =>
                       onChange({ ...article, imageCaption: e.target.value })
                     }
-                    className="mt-1 w-full border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                 </div>
               </div>
@@ -1043,7 +1043,7 @@ export function ArticleEditor({
                         category: e.target.value as EditorialCategory,
                       })
                     }
-                    className="mt-1 w-full border border-slate-300 px-2.5 py-2 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-2.5 py-2 text-base sm:text-xs"
                   >
                     {categoryList.map((c) => (
                       <option key={c} value={c}>
@@ -1063,7 +1063,7 @@ export function ArticleEditor({
                     onChange={(e) =>
                       onChange({ ...article, authorId: e.target.value })
                     }
-                    className="mt-1 w-full border border-slate-300 px-2.5 py-2 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-2.5 py-2 text-base sm:text-xs"
                   >
                     {authors.map((a) => (
                       <option key={a.id} value={a.id}>
@@ -1085,7 +1085,7 @@ export function ArticleEditor({
                     onChange={(e) =>
                       onChange({ ...article, location: e.target.value })
                     }
-                    className="mt-1 w-full border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-2.5 py-1.5 text-base sm:text-xs"
                   />
                 </div>
 
@@ -1107,12 +1107,12 @@ export function ArticleEditor({
                           addTag(tagInput);
                         }
                       }}
-                      className="flex-1 border border-slate-300 px-2.5 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[36px] flex-1 min-w-0 border border-slate-300 px-2.5 py-1.5 text-base sm:text-xs"
                     />
                     <button
                       type="button"
                       onClick={() => addTag(tagInput)}
-                      className="border border-slate-300 bg-[#F7F8FA] px-2.5 py-1.5 text-xs font-medium hover:border-[#074FA9]"
+                      className="min-h-[44px] sm:min-h-[36px] shrink-0 border border-slate-300 bg-[#F7F8FA] px-3 sm:px-2.5 py-1.5 text-xs font-medium hover:border-[#074FA9]"
                     >
                       Ajouter
                     </button>
@@ -1129,7 +1129,7 @@ export function ArticleEditor({
                             type="button"
                             onClick={() => removeTag(t)}
                             aria-label={`Retirer le mot-clé ${t}`}
-                            className="text-[#4A5060] hover:text-[#C40406]"
+                            className="inline-flex h-7 w-7 sm:h-4 sm:w-4 items-center justify-center text-[#4A5060] hover:text-[#C40406]"
                           >
                             <X className="h-3 w-3" />
                           </button>
@@ -1137,7 +1137,7 @@ export function ArticleEditor({
                       ))}
                     </div>
                   )}
-                  <div className="mt-2 flex flex-wrap gap-1">
+                  <div className="mt-2 flex flex-wrap gap-1.5">
                     {QUICK_TAGS.filter(
                       (qt) => !(article.tags || []).includes(qt)
                     )
@@ -1147,7 +1147,7 @@ export function ArticleEditor({
                           key={qt}
                           type="button"
                           onClick={() => addTag(qt)}
-                          className="border border-slate-200 px-1.5 py-0.5 text-[10px] text-[#4A5060] hover:border-[#074FA9] hover:text-[#074FA9]"
+                          className="min-h-[36px] sm:min-h-0 border border-slate-200 px-2.5 sm:px-1.5 py-1 sm:py-0.5 text-[11px] sm:text-[10px] text-[#4A5060] hover:border-[#074FA9] hover:text-[#074FA9]"
                         >
                           + {qt}
                         </button>
@@ -1176,7 +1176,7 @@ export function ArticleEditor({
                         status: e.target.value as ArticleStatus,
                       })
                     }
-                    className="mt-1 w-full border border-slate-300 px-2.5 py-2 text-xs disabled:bg-slate-100"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-2.5 py-2 text-base sm:text-xs disabled:bg-slate-100"
                   >
                     <option value="draft">Brouillon</option>
                     <option value="scheduled">Programmé</option>
@@ -1200,7 +1200,7 @@ export function ArticleEditor({
                           : undefined,
                       })
                     }
-                    className="mt-1 w-full border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 px-2.5 py-1.5 text-base sm:text-xs"
                   />
                 </div>
 
@@ -1226,7 +1226,7 @@ export function ArticleEditor({
                           : undefined,
                       })
                     }
-                    className={`mt-1 w-full border px-2.5 py-1.5 text-xs ${
+                    className={`mt-1 min-h-[44px] sm:min-h-[36px] w-full border px-2.5 py-1.5 text-base sm:text-xs ${
                       article.status === 'scheduled' && !article.scheduledAt
                         ? 'border-[#C40406]'
                         : 'border-slate-300'
@@ -1234,14 +1234,14 @@ export function ArticleEditor({
                   />
                 </div>
 
-                <label className="flex items-center gap-2 pt-1 text-xs font-medium text-[#090C14] cursor-pointer">
+                <label className="flex min-h-[44px] items-center gap-2.5 pt-1 text-xs font-medium text-[#090C14] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={Boolean(article.featured)}
                     onChange={(e) =>
                       onChange({ ...article, featured: e.target.checked })
                     }
-                    className="h-4 w-4 accent-[#074FA9]"
+                    className="h-5 w-5 sm:h-4 sm:w-4 accent-[#074FA9]"
                   />
                   <span>Mettre à la une sur Actualités</span>
                 </label>
@@ -1252,18 +1252,18 @@ export function ArticleEditor({
       )}
 
       {/* Bottom Save Actions Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3 border-t border-slate-200 pt-4">
         <p className="text-xs text-[#4A5060]">
           {canPublish
             ? 'Vous pouvez enregistrer en brouillon ou publier directement sur le portail.'
             : 'Votre rôle Contributeur enregistre vos articles en brouillon pour relecture.'}
         </p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2">
           <button
             type="button"
             disabled={saving}
             onClick={(e) => handleFormSubmit(e, 'draft')}
-            className="min-h-[40px] border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-50 disabled:opacity-60"
+            className="min-h-[44px] w-full sm:w-auto border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-50 disabled:opacity-60"
           >
             Enregistrer en brouillon
           </button>
@@ -1272,7 +1272,7 @@ export function ArticleEditor({
               type="button"
               disabled={saving}
               onClick={(e) => handleFormSubmit(e, 'published')}
-              className="min-h-[40px] bg-[#04762D] px-4 py-2 text-xs font-medium text-white hover:bg-[#035E23] disabled:opacity-60"
+              className="min-h-[44px] w-full sm:w-auto bg-[#04762D] px-4 py-2 text-xs font-medium text-white hover:bg-[#035E23] disabled:opacity-60"
             >
               Publier maintenant
             </button>
@@ -1280,7 +1280,7 @@ export function ArticleEditor({
           <button
             type="submit"
             disabled={saving}
-            className="min-h-[40px] bg-[#074FA9] px-5 py-2 text-xs font-medium text-white hover:bg-[#053B80] disabled:opacity-60"
+            className="min-h-[44px] w-full sm:w-auto bg-[#074FA9] px-5 py-2 text-xs font-medium text-white hover:bg-[#053B80] disabled:opacity-60"
           >
             {saving ? 'Enregistrement...' : 'Enregistrer l’article'}
           </button>
@@ -1290,7 +1290,7 @@ export function ArticleEditor({
       {/* Media Picker & Photo Insertion Modal */}
       {mediaModalTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#090C14]/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#090C14]/50 p-2 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-label={
@@ -1299,13 +1299,13 @@ export function ArticleEditor({
               : 'Insérer une photo dans l’article'
           }
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-slate-200 bg-white p-5 sm:p-6 shadow-xl space-y-5">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-slate-200 bg-white p-4 sm:p-6 shadow-xl space-y-5">
             <div className="flex items-center justify-between border-b border-slate-200 pb-3">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#074FA9]">
                   Médiathèque &amp; Import photo
                 </p>
-                <h3 className="font-serif text-xl font-semibold text-[#090C14]">
+                <h3 className="font-serif text-lg sm:text-xl font-semibold text-[#090C14]">
                   {mediaModalTarget === 'cover'
                     ? 'Choisir la photo de couverture'
                     : 'Insérer une image dans le corps de l’article'}
@@ -1315,14 +1315,14 @@ export function ArticleEditor({
                 type="button"
                 onClick={() => setMediaModalTarget(null)}
                 aria-label="Fermer"
-                className="inline-flex h-8 w-8 items-center justify-center border border-slate-200 text-[#4A5060] hover:text-[#090C14]"
+                className="inline-flex h-11 w-11 sm:h-8 sm:w-8 shrink-0 items-center justify-center border border-slate-200 text-[#4A5060] hover:text-[#090C14]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {mediaModalTarget === 'inline' && (
-              <div className="grid grid-cols-1 gap-3 border border-slate-200 bg-[#F7F8FA] p-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-3 border border-slate-200 bg-[#F7F8FA] p-3.5 sm:p-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-[11px] font-medium text-[#090C14]">
                     Texte alternatif (Alt)
@@ -1332,7 +1332,7 @@ export function ArticleEditor({
                     placeholder="Description de la scène..."
                     value={inlineImgAlt}
                     onChange={(e) => setInlineImgAlt(e.target.value)}
-                    className="mt-1 w-full border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                 </div>
                 <div>
@@ -1344,16 +1344,16 @@ export function ArticleEditor({
                     placeholder="Ex. Conférence inaugurale — © ALLIAGE"
                     value={inlineImgCaption}
                     onChange={(e) => setInlineImgCaption(e.target.value)}
-                    className="mt-1 w-full border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="mt-1 min-h-[44px] sm:min-h-[36px] w-full border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                 </div>
-                <div className="sm:col-span-2 flex flex-wrap gap-2">
+                <div className="sm:col-span-2 flex flex-col sm:flex-row gap-2">
                   <input
                     type="text"
                     placeholder="URL directe (https://... ou /uploads/...)"
                     value={inlineImgUrl}
                     onChange={(e) => setInlineImgUrl(e.target.value)}
-                    className="flex-1 min-w-[200px] border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                    className="min-h-[44px] sm:min-h-[36px] w-full sm:flex-1 border border-slate-300 bg-white px-2.5 py-1.5 text-base sm:text-xs"
                   />
                   <button
                     type="button"
@@ -1365,7 +1365,7 @@ export function ArticleEditor({
                         inlineImgCaption
                       )
                     }
-                    className="bg-[#074FA9] px-3.5 py-1.5 text-xs font-medium text-white disabled:opacity-50"
+                    className="min-h-[44px] sm:min-h-[36px] shrink-0 bg-[#074FA9] px-3.5 py-1.5 text-xs font-medium text-white disabled:opacity-50"
                   >
                     Insérer cette URL
                   </button>
@@ -1405,7 +1405,7 @@ export function ArticleEditor({
                 type="button"
                 disabled={uploadingMedia}
                 onClick={() => inlineFileInputRef.current?.click()}
-                className="inline-flex items-center gap-1.5 bg-[#074FA9] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#053B80] disabled:opacity-60"
+                className="inline-flex min-h-[44px] sm:min-h-[36px] w-full sm:w-auto items-center justify-center gap-1.5 bg-[#074FA9] px-3.5 py-2 text-xs font-medium text-white hover:bg-[#053B80] disabled:opacity-60"
               >
                 <Upload className="h-3.5 w-3.5" />
                 <span>

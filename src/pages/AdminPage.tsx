@@ -273,17 +273,17 @@ export function AdminPage({
           <span className="bg-[#074FA9]" />
         </div>
 
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-12">
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-4 py-8 sm:py-12">
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="mb-4 inline-flex w-fit items-center gap-1.5 text-xs font-medium text-[#4A5060] hover:text-[#090C14]"
+            className="mb-4 inline-flex min-h-[44px] sm:min-h-0 w-fit items-center gap-1.5 text-xs font-medium text-[#4A5060] hover:text-[#090C14]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Retour au site public</span>
           </button>
 
-          <div className="border border-slate-200 bg-white p-6 sm:p-8">
+          <div className="border border-slate-200 bg-white p-4 sm:p-8">
             <div className="mb-5 flex items-center justify-between border-b border-slate-100 pb-4">
               <AlliageLogo layout="inline" />
               <span className="text-[11px] font-semibold uppercase tracking-wider text-[#074FA9]">
@@ -315,7 +315,7 @@ export function AdminPage({
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   required
-                  className="mt-1 min-h-[42px] w-full border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 min-h-[44px] w-full border border-slate-300 px-3 py-2 text-base sm:text-sm"
                 />
               </div>
               <div>
@@ -331,7 +331,7 @@ export function AdminPage({
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   required
-                  className="mt-1 min-h-[42px] w-full border border-slate-300 px-3 py-2 text-sm"
+                  className="mt-1 min-h-[44px] w-full border border-slate-300 px-3 py-2 text-base sm:text-sm"
                 />
               </div>
 
@@ -387,7 +387,7 @@ export function AdminPage({
                       setLoginPassword('Alliage2026!');
                       authenticateUser(demo.email, 'Alliage2026!');
                     }}
-                    className="border border-slate-200 px-3 py-2.5 text-left hover:border-[#074FA9] hover:bg-[#F7F8FA] transition-colors disabled:opacity-60"
+                    className="min-h-[44px] border border-slate-200 px-3 py-2.5 text-left hover:border-[#074FA9] hover:bg-[#F7F8FA] transition-colors disabled:opacity-60"
                   >
                     <span className="block text-xs font-semibold text-[#090C14]">
                       {demo.label} →
@@ -456,7 +456,7 @@ export function AdminPage({
         <span className="bg-[#074FA9]" />
       </div>
 
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 px-5">
+      <div className="flex h-14 sm:h-16 shrink-0 items-center justify-between border-b border-slate-200 px-4 sm:px-5">
         <button
           type="button"
           onClick={() => selectModule('overview')}
@@ -468,7 +468,7 @@ export function AdminPage({
           type="button"
           onClick={() => setSidebarOpen(false)}
           aria-label="Fermer le menu"
-          className="inline-flex h-9 w-9 items-center justify-center border border-slate-200 text-[#090C14] lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center border border-slate-200 text-[#090C14] lg:hidden"
         >
           <X className="h-4 w-4" />
         </button>
@@ -498,7 +498,7 @@ export function AdminPage({
                       key={mod.id}
                       type="button"
                       onClick={() => selectModule(mod.id)}
-                      className={`flex w-full items-center justify-between gap-2 px-2.5 py-2 text-left text-xs font-medium transition-colors ${
+                      className={`flex min-h-[44px] lg:min-h-[36px] w-full items-center justify-between gap-2 px-2.5 py-2.5 lg:py-2 text-left text-xs font-medium transition-colors ${
                         active
                           ? 'bg-[#074FA9] text-white'
                           : 'text-[#090C14] hover:bg-[#F7F8FA]'
@@ -541,7 +541,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="flex flex-1 items-center justify-center gap-1 border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#090C14] hover:bg-slate-50"
+            className="flex min-h-[44px] lg:min-h-[34px] flex-1 items-center justify-center gap-1 border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#090C14] hover:bg-slate-50"
           >
             <span>Site</span>
             <ExternalLink className="h-3 w-3" />
@@ -549,7 +549,7 @@ export function AdminPage({
           <button
             type="button"
             onClick={handleLogout}
-            className="flex flex-1 items-center justify-center gap-1 border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#C40406] hover:bg-slate-50"
+            className="flex min-h-[44px] lg:min-h-[34px] flex-1 items-center justify-center gap-1 border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-medium text-[#C40406] hover:bg-slate-50"
           >
             <LogOut className="h-3 w-3" />
             <span>Quitter</span>
@@ -589,19 +589,19 @@ export function AdminPage({
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Sticky Admin Top Bar */}
         <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-          <div className="flex h-16 items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setSidebarOpen(true)}
                 aria-label="Ouvrir le menu d’administration"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center border border-slate-200 text-[#090C14] hover:bg-slate-50 lg:hidden"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-slate-200 text-[#090C14] hover:bg-slate-50 lg:hidden"
               >
                 <Menu className="h-5 w-5" />
               </button>
               <div className="min-w-0">
                 <p className="text-[11px] text-[#4A5060] truncate">
-                  Espace administratif &amp; CMS ·{' '}
+                  <span className="hidden sm:inline">Espace administratif &amp; CMS · </span>
                   <span className="font-semibold text-[#090C14]">
                     {allFlatModules.find((m) => m.id === activeModule)?.label}
                   </span>
@@ -611,7 +611,7 @@ export function AdminPage({
 
             {/* Global CMS Command Search (Desktop) */}
             <div className="relative hidden md:block w-full max-w-sm">
-              <div className="flex items-center border border-slate-300 bg-[#F7F8FA] px-3 py-1.5 focus-within:border-[#074FA9] focus-within:bg-white">
+              <div className="flex min-h-[36px] items-center border border-slate-300 bg-[#F7F8FA] px-3 py-1.5 focus-within:border-[#074FA9] focus-within:bg-white">
                 <Search
                   className="h-3.5 w-3.5 shrink-0 text-[#4A5060]"
                   aria-hidden="true"
@@ -707,35 +707,37 @@ export function AdminPage({
                       featured: false,
                     });
                   }}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 bg-[#074FA9] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#053B80]"
+                  aria-label="Nouvel article"
+                  className="inline-flex min-h-[44px] sm:min-h-[38px] min-w-[44px] sm:min-w-0 items-center justify-center gap-1.5 bg-[#074FA9] px-2.5 sm:px-3 py-1.5 text-xs font-medium text-white hover:bg-[#053B80]"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                   <span className="hidden sm:inline">Nouvel article</span>
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => onNavigate('/')}
-                className="inline-flex min-h-[38px] items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                aria-label="Voir le site public"
+                className="inline-flex min-h-[44px] sm:min-h-[38px] min-w-[44px] sm:min-w-0 items-center justify-center gap-1.5 border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
               >
                 <span className="hidden sm:inline">Voir le site</span>
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLink className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
               </button>
               <button
                 type="button"
                 onClick={handleLogout}
                 aria-label="Déconnexion"
-                className="inline-flex min-h-[38px] items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                className="inline-flex min-h-[44px] sm:min-h-[38px] min-w-[44px] sm:min-w-0 items-center justify-center gap-1.5 border border-slate-300 bg-white px-2.5 sm:px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
               >
-                <LogOut className="h-3.5 w-3.5" />
+                <LogOut className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                 <span className="hidden xl:inline">Déconnexion</span>
               </button>
             </div>
           </div>
 
           {/* Mobile & Tablet Global CMS Search */}
-          <div className="relative border-t border-slate-100 bg-[#F7F8FA] px-4 py-2 md:hidden">
-            <div className="flex items-center border border-slate-300 bg-white px-3 py-1.5 focus-within:border-[#074FA9]">
+          <div className="relative border-t border-slate-100 bg-[#F7F8FA] px-3 sm:px-4 py-1.5 md:hidden">
+            <div className="flex min-h-[38px] items-center border border-slate-300 bg-white px-3 py-1 focus-within:border-[#074FA9]">
               <Search
                 className="h-3.5 w-3.5 shrink-0 text-[#4A5060]"
                 aria-hidden="true"
@@ -748,7 +750,7 @@ export function AdminPage({
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                 onChange={(e) => setGlobalQuery(e.target.value)}
-                className="ml-2 w-full bg-transparent text-xs text-[#090C14] placeholder:text-[#4A5060] focus:outline-none"
+                className="ml-2 w-full bg-transparent text-base sm:text-xs text-[#090C14] placeholder:text-[#4A5060] focus:outline-none"
               />
             </div>
 

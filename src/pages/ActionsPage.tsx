@@ -114,7 +114,7 @@ export function ActionsPage({
               e.preventDefault();
               onNavigate('/nos-actions');
             }}
-            className="inline-flex min-h-[36px] items-center gap-2 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
+            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Retour à Nos Actions
@@ -192,7 +192,7 @@ export function ActionsPage({
                 )}
 
                 {action.outcomes && (
-                  <div className="border border-slate-200 bg-[#F7F8FA] p-6">
+                  <div className="border border-slate-200 bg-[#F7F8FA] p-4 sm:p-6">
                     <h2 className="font-serif text-xl font-semibold text-[#090C14]">
                       Résultats et suites
                     </h2>
@@ -213,7 +213,7 @@ export function ActionsPage({
               </div>
 
               <aside className="lg:col-span-4 space-y-6">
-                <div className="border border-slate-200 bg-white p-6">
+                <div className="border border-slate-200 bg-white p-4 sm:p-6">
                   <h2 className="text-xs font-semibold uppercase tracking-widest text-[#4A5060]">
                     Fiche signalétique
                   </h2>
@@ -246,7 +246,7 @@ export function ActionsPage({
                 </div>
 
                 {relatedArticles.length > 0 && (
-                  <div className="border border-slate-200 bg-white p-6">
+                  <div className="border border-slate-200 bg-white p-4 sm:p-6">
                     <h2 className="text-xs font-semibold uppercase tracking-widest text-[#4A5060]">
                       Publications liées
                     </h2>
@@ -361,14 +361,14 @@ export function ActionsPage({
         <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8 space-y-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div
-              className="flex flex-wrap gap-1.5"
+              className="-mx-4 px-4 flex flex-nowrap overflow-x-auto no-scrollbar snap-x gap-2 lg:mx-0 lg:px-0 lg:flex-wrap"
               role="group"
               aria-label="Filtrer les actions par domaine"
             >
               <button
                 type="button"
                 onClick={() => handleDomainSelect('all')}
-                className={`min-h-[40px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[44px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 snap-start ${
                   effectiveDomain === 'all'
                     ? 'border-[#074FA9] bg-[#074FA9] text-white'
                     : 'border-slate-200 bg-white text-[#4A5060] hover:text-[#090C14]'
@@ -381,7 +381,7 @@ export function ActionsPage({
                   key={domain.id}
                   type="button"
                   onClick={() => handleDomainSelect(domain.id)}
-                  className={`min-h-[40px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[44px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium border transition-colors whitespace-nowrap shrink-0 snap-start ${
                     effectiveDomain === domain.id
                       ? 'border-[#074FA9] bg-[#074FA9] text-white'
                       : 'border-slate-200 bg-white text-[#4A5060] hover:text-[#090C14]'
@@ -406,13 +406,13 @@ export function ActionsPage({
                 placeholder="Rechercher une initiative, un lieu..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="min-h-[40px] w-full border border-slate-300 bg-white pl-9 pr-3 py-1.5 text-xs focus:border-[#074FA9] focus:outline-none"
+                className="min-h-[44px] sm:min-h-[40px] w-full border border-slate-300 bg-white pl-9 pr-3 py-1.5 text-base sm:text-xs focus:border-[#074FA9] focus:outline-none"
               />
             </div>
           </div>
 
           {activeDomainObj && (
-            <div className="flex flex-col gap-3 border-l-2 border-[#04762D] bg-[#F7F8FA] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-3 border border-slate-200 border-t-2 border-t-[#04762D] bg-[#F7F8FA] p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#04762D]">
                   Domaine : {activeDomainObj.name}
@@ -483,7 +483,7 @@ export function ActionsPage({
                     aspectClass="aspect-[4/3]"
                     zoomOnHover
                   />
-                  <div className="flex flex-1 flex-col justify-between p-6">
+                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
                     <div>
                       <div className="flex items-center gap-2 text-xs text-[#4A5060]">
                         <span className="font-semibold text-[#04762D]">
@@ -519,7 +519,7 @@ export function ActionsPage({
                           e.preventDefault();
                           onNavigate(`/nos-actions/${action.slug}`);
                         }}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#074FA9] hover:underline"
+                        className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-medium text-[#074FA9] hover:underline"
                       >
                         Voir le détail de l’action
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

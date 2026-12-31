@@ -261,7 +261,7 @@ export function AdminSecondaryModules({
               automatiquement sur L’Almanach public.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
             {adminState.proposals.length > 0 && (
               <button
                 type="button"
@@ -273,7 +273,7 @@ export function AdminSecondaryModules({
                   );
                   notify('Export CSV de L’Almanach téléchargé.');
                 }}
-                className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Exporter CSV</span>
@@ -282,7 +282,7 @@ export function AdminSecondaryModules({
             <button
               type="button"
               onClick={() => onNavigate('/almanach')}
-              className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+              className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
             >
               <span>Voir L’Almanach</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -292,12 +292,12 @@ export function AdminSecondaryModules({
               placeholder="Filtrer par mot-clé..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="border border-slate-300 px-3 py-1.5 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
             />
             <select
               value={proposalFilter}
               onChange={(e) => setProposalFilter(e.target.value)}
-              className="border border-slate-300 px-3 py-1.5 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
             >
               <option value="Tous">Tous les statuts</option>
               <option value="Reçue">Reçue</option>
@@ -338,9 +338,9 @@ export function AdminSecondaryModules({
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs text-[#4A5060]">
+                      <p className="text-xs text-[#4A5060] break-words">
                         {prop.category} · {prop.firstName} ({prop.city}) ·{' '}
-                        <span className="font-mono">
+                        <span className="font-mono break-all">
                           {prop.email || 'Anonyme'}
                         </span>
                       </p>
@@ -353,7 +353,7 @@ export function AdminSecondaryModules({
                         <button
                           type="button"
                           onClick={() => onNavigate(`/almanach/${prop.slug}`)}
-                          className="inline-flex items-center gap-1 border border-slate-300 px-2.5 py-1 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                          className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 border border-slate-300 px-3 py-1 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
                         >
                           <span>Voir en ligne</span>
                           <ExternalLink className="h-3 w-3" />
@@ -374,9 +374,9 @@ export function AdminSecondaryModules({
                             }, 'Erreur lors de la suppression de la proposition.')
                           }
                           title="Supprimer la proposition"
-                          className="border border-slate-300 px-2 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                          className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 items-center justify-center border border-slate-300 px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                         </button>
                       )}
                     </div>
@@ -414,7 +414,7 @@ export function AdminSecondaryModules({
                                   .filter(Boolean),
                               })
                             }
-                            className={`px-3 py-1 text-xs font-medium border ${
+                            className={`min-h-[44px] sm:min-h-[34px] px-3 py-1.5 text-xs font-medium border ${
                               prop.status === st
                                 ? 'border-[#04762D] bg-[#04762D] text-white'
                                 : 'border-slate-300 bg-white text-[#090C14] hover:bg-slate-50'
@@ -435,7 +435,7 @@ export function AdminSecondaryModules({
                               [prop.id]: e.target.value,
                             }))
                           }
-                          className="border border-slate-300 px-3 py-1.5 text-xs"
+                          className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
                         />
                         <textarea
                           rows={1}
@@ -447,7 +447,7 @@ export function AdminSecondaryModules({
                               [prop.id]: e.target.value,
                             }))
                           }
-                          className="border border-slate-300 px-3 py-1.5 text-xs"
+                          className="min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
                         />
                       </div>
                       <button
@@ -461,7 +461,7 @@ export function AdminSecondaryModules({
                               .filter(Boolean),
                           })
                         }
-                        className="border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                        className="min-h-[44px] sm:min-h-[34px] w-full sm:w-auto border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
                       >
                         Enregistrer note &amp; objectifs
                       </button>
@@ -489,13 +489,13 @@ export function AdminSecondaryModules({
           <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
             Événements ({adminState.events.length})
           </h2>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
             <select
               value={eventFilter}
               onChange={(e) =>
                 setEventFilter(e.target.value as 'all' | 'upcoming' | 'past')
               }
-              className="border border-slate-300 px-3 py-1.5 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
             >
               <option value="all">Tous</option>
               <option value="upcoming">À venir</option>
@@ -504,7 +504,7 @@ export function AdminSecondaryModules({
             <button
               type="button"
               onClick={() => onNavigate('/evenements')}
-              className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+              className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
             >
               <span>Voir l’agenda public</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -537,7 +537,7 @@ export function AdminSecondaryModules({
                     }
                     required
                     placeholder="Titre *"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   />
                   <input
                     type="date"
@@ -550,7 +550,7 @@ export function AdminSecondaryModules({
                       })
                     }
                     required
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   />
                   <input
                     type="text"
@@ -562,7 +562,7 @@ export function AdminSecondaryModules({
                       })
                     }
                     placeholder="Lieu"
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   />
                   <select
                     value={editingEvent.type}
@@ -572,7 +572,7 @@ export function AdminSecondaryModules({
                         type: e.target.value as AlliageEvent['type'],
                       })
                     }
-                    className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   >
                     <option value="Conférence">Conférence</option>
                     <option value="Rencontre">Rencontre</option>
@@ -591,7 +591,7 @@ export function AdminSecondaryModules({
                         imageUrl: e.target.value,
                       })
                     }
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   >
                     <option value="">Visuel par défaut</option>
                     {adminState.media.map((med) => (
@@ -618,7 +618,7 @@ export function AdminSecondaryModules({
                       })
                     }
                     placeholder="Lien d’inscription (optionnel)"
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   />
                   <textarea
                     rows={2}
@@ -630,7 +630,7 @@ export function AdminSecondaryModules({
                       })
                     }
                     placeholder="Description"
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   />
                   <textarea
                     rows={2}
@@ -642,9 +642,9 @@ export function AdminSecondaryModules({
                       })
                     }
                     placeholder="Compte rendu / synthèse (pour événements passés)"
-                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="sm:col-span-2 border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   />
-                  <label className="flex items-center gap-2 text-xs">
+                  <label className="flex min-h-[44px] sm:min-h-0 cursor-pointer items-center gap-2.5 text-xs">
                     <input
                       type="checkbox"
                       checked={editingEvent.isPast}
@@ -654,6 +654,7 @@ export function AdminSecondaryModules({
                           isPast: e.target.checked,
                         })
                       }
+                      className="h-5 w-5 sm:h-4 sm:w-4 accent-[#074FA9]"
                     />
                     Classer dans les archives (Passés)
                   </label>
@@ -661,13 +662,13 @@ export function AdminSecondaryModules({
                     <button
                       type="button"
                       onClick={() => setEditingEvent(null)}
-                      className="border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs"
                     >
                       Annuler
                     </button>
                     <button
                       type="submit"
-                      className="bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white"
+                      className="min-h-[44px] sm:min-h-[34px] bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white"
                     >
                       Enregistrer
                     </button>
@@ -691,7 +692,7 @@ export function AdminSecondaryModules({
                     <button
                       type="button"
                       onClick={() => onNavigate(`/evenements/${ev.slug}`)}
-                      className="inline-flex items-center gap-1 border border-slate-300 px-2.5 py-1 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                      className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 border border-slate-300 px-3 py-1 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
                     >
                       <span>Voir</span>
                       <ExternalLink className="h-3 w-3" />
@@ -699,7 +700,7 @@ export function AdminSecondaryModules({
                     <button
                       type="button"
                       onClick={() => setEditingEvent(ev)}
-                      className="border border-slate-300 px-3 py-1 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1 text-xs font-medium text-[#090C14] hover:bg-slate-50"
                     >
                       Modifier
                     </button>
@@ -713,7 +714,7 @@ export function AdminSecondaryModules({
                           await onDataChanged();
                         }, 'Erreur lors de la suppression de l’événement.')
                       }
-                      className="border border-slate-300 px-3 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                     >
                       Supprimer
                     </button>
@@ -759,7 +760,7 @@ export function AdminSecondaryModules({
               setNewEvent({ ...newEvent, title: e.target.value })
             }
             required
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
           <input
             type="date"
@@ -772,7 +773,7 @@ export function AdminSecondaryModules({
               })
             }
             required
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
           <input
             type="text"
@@ -781,7 +782,7 @@ export function AdminSecondaryModules({
             onChange={(e) =>
               setNewEvent({ ...newEvent, location: e.target.value })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
           <select
             value={newEvent.type}
@@ -791,7 +792,7 @@ export function AdminSecondaryModules({
                 type: e.target.value as AlliageEvent['type'],
               })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           >
             <option value="Conférence">Conférence</option>
             <option value="Rencontre">Rencontre</option>
@@ -805,7 +806,7 @@ export function AdminSecondaryModules({
             onChange={(e) =>
               setNewEvent({ ...newEvent, imageUrl: e.target.value })
             }
-            className="sm:col-span-2 border border-slate-300 px-3 py-2 text-xs"
+            className="sm:col-span-2 border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           >
             <option value="">Visuel par défaut</option>
             {adminState.media.map((med) => (
@@ -821,7 +822,7 @@ export function AdminSecondaryModules({
             onChange={(e) =>
               setNewEvent({ ...newEvent, registrationUrl: e.target.value })
             }
-            className="sm:col-span-2 border border-slate-300 px-3 py-2 text-xs"
+            className="sm:col-span-2 border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
           <textarea
             rows={2}
@@ -830,21 +831,22 @@ export function AdminSecondaryModules({
             onChange={(e) =>
               setNewEvent({ ...newEvent, description: e.target.value })
             }
-            className="sm:col-span-2 border border-slate-300 px-3 py-2 text-xs"
+            className="sm:col-span-2 border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
-          <label className="flex items-center gap-2 text-xs">
+          <label className="flex min-h-[44px] sm:min-h-0 cursor-pointer items-center gap-2.5 text-xs">
             <input
               type="checkbox"
               checked={newEvent.isPast}
               onChange={(e) =>
                 setNewEvent({ ...newEvent, isPast: e.target.checked })
               }
+              className="h-5 w-5 sm:h-4 sm:w-4 accent-[#074FA9]"
             />
             Classer dans les archives (Passés)
           </label>
           <button
             type="submit"
-            className="w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+            className="min-h-[44px] sm:min-h-[38px] w-full sm:w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
           >
             Enregistrer l’événement
           </button>
@@ -864,7 +866,7 @@ export function AdminSecondaryModules({
           <button
             type="button"
             onClick={() => onNavigate('/espace-presse')}
-            className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+            className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
           >
             <span>Voir l’Espace presse</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -897,7 +899,7 @@ export function AdminSecondaryModules({
                       }
                       required
                       placeholder="Titre *"
-                      className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                      className="border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                     />
                     <input
                       type="text"
@@ -906,7 +908,7 @@ export function AdminSecondaryModules({
                         setEditingPress({ ...editingPress, date: e.target.value })
                       }
                       placeholder="Date affichée"
-                      className="border border-slate-300 bg-white px-3 py-2 text-xs"
+                      className="border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                     />
                   </div>
                   <select
@@ -917,7 +919,7 @@ export function AdminSecondaryModules({
                         category: e.target.value as PressRelease['category'],
                       })
                     }
-                    className="w-full border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="w-full border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   >
                     <option value="Communiqué officiel">Communiqué officiel</option>
                     <option value="Annonce institutionnelle">
@@ -934,7 +936,7 @@ export function AdminSecondaryModules({
                       })
                     }
                     placeholder="Synthèse"
-                    className="w-full border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="w-full border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   />
                   <textarea
                     rows={3}
@@ -947,19 +949,19 @@ export function AdminSecondaryModules({
                     }
                     required
                     placeholder="Contenu officiel *"
-                    className="w-full border border-slate-300 bg-white px-3 py-2 text-xs"
+                    className="w-full border border-slate-300 bg-white px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
                   />
                   <div className="flex gap-2 justify-end">
                     <button
                       type="button"
                       onClick={() => setEditingPress(null)}
-                      className="border border-slate-300 bg-white px-3 py-1.5 text-xs"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs"
                     >
                       Annuler
                     </button>
                     <button
                       type="submit"
-                      className="bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white"
+                      className="min-h-[44px] sm:min-h-[34px] bg-[#074FA9] px-4 py-1.5 text-xs font-medium text-white"
                     >
                       Enregistrer
                     </button>
@@ -979,7 +981,7 @@ export function AdminSecondaryModules({
                     <button
                       type="button"
                       onClick={() => setEditingPress(pr)}
-                      className="border border-slate-300 px-3 py-1 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1 text-xs font-medium text-[#090C14] hover:bg-slate-50"
                     >
                       Modifier
                     </button>
@@ -993,7 +995,7 @@ export function AdminSecondaryModules({
                           await onDataChanged();
                         }, 'Erreur lors de la suppression du communiqué.')
                       }
-                      className="border border-slate-300 px-3 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                     >
                       Supprimer
                     </button>
@@ -1035,7 +1037,7 @@ export function AdminSecondaryModules({
                 setNewPress({ ...newPress, title: e.target.value })
               }
               required
-              className="sm:col-span-2 border border-slate-300 px-3 py-2 text-xs"
+              className="sm:col-span-2 border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
             />
             <input
               type="text"
@@ -1044,7 +1046,7 @@ export function AdminSecondaryModules({
               onChange={(e) =>
                 setNewPress({ ...newPress, date: e.target.value })
               }
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
             />
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -1056,7 +1058,7 @@ export function AdminSecondaryModules({
                   category: e.target.value as PressRelease['category'],
                 })
               }
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
             >
               <option value="Communiqué officiel">Communiqué officiel</option>
               <option value="Annonce institutionnelle">
@@ -1070,7 +1072,7 @@ export function AdminSecondaryModules({
               onChange={(e) =>
                 setNewPress({ ...newPress, summary: e.target.value })
               }
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
             />
           </div>
           <textarea
@@ -1081,11 +1083,11 @@ export function AdminSecondaryModules({
               setNewPress({ ...newPress, content: e.target.value })
             }
             required
-            className="w-full border border-slate-300 px-3 py-2 text-xs"
+            className="w-full border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
           <button
             type="submit"
-            className="bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+            className="min-h-[44px] sm:min-h-[38px] w-full sm:w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
           >
             Publier le communiqué
           </button>
@@ -1111,11 +1113,11 @@ export function AdminSecondaryModules({
             <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
               Candidatures d’adhésion ({adminState.applications.length})
             </h2>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
               <select
                 value={appStatusFilter}
                 onChange={(e) => setAppStatusFilter(e.target.value)}
-                className="border border-slate-300 px-3 py-1.5 text-xs"
+                className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
               >
                 <option value="Toutes">Tous les statuts</option>
                 <option value="Reçue">Reçue</option>
@@ -1127,7 +1129,7 @@ export function AdminSecondaryModules({
               <button
                 type="button"
                 onClick={() => onNavigate('/rejoindre')}
-                className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
               >
                 <span>Voir page Rejoindre</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -1168,14 +1170,14 @@ export function AdminSecondaryModules({
                             }, 'Erreur lors de la suppression de la candidature.')
                           }
                           title="Supprimer la candidature"
-                          className="border border-slate-300 px-2 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                          className="inline-flex min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-0 items-center justify-center border border-slate-300 px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <Trash2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
                         </button>
                       </div>
                     </div>
-                    <p className="text-xs text-[#4A5060]">
-                      {app.email} · {app.activity} · Expertise : {app.expertise}{' '}
+                    <p className="text-xs text-[#4A5060] break-words">
+                      <span className="break-all">{app.email}</span> · {app.activity} · Expertise : {app.expertise}{' '}
                       · Disponibilité : {app.availability}
                     </p>
                     <p className="text-xs text-[#292524]">
@@ -1184,7 +1186,7 @@ export function AdminSecondaryModules({
                     <p className="text-xs text-[#292524]">
                       <strong>Contribution :</strong> {app.contribution}
                     </p>
-                    <div className="flex flex-wrap gap-1.5 pt-2">
+                    <div className="flex flex-wrap gap-2 pt-2">
                       {(
                         [
                           'Reçue',
@@ -1207,7 +1209,7 @@ export function AdminSecondaryModules({
                               await loadAdmin();
                             }, 'Erreur lors de la mise à jour de la candidature.')
                           }
-                          className={`border px-2.5 py-1 text-xs ${
+                          className={`min-h-[44px] sm:min-h-[34px] border px-3 py-1 text-xs ${
                             app.status === st
                               ? 'border-[#074FA9] bg-[#074FA9] text-white'
                               : 'border-slate-300'
@@ -1228,7 +1230,7 @@ export function AdminSecondaryModules({
                             [app.id]: e.target.value,
                           }))
                         }
-                        className="flex-1 border border-slate-300 px-3 py-1.5 text-xs"
+                        className="w-full sm:flex-1 min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
                       />
                       <button
                         type="button"
@@ -1241,7 +1243,7 @@ export function AdminSecondaryModules({
                             await loadAdmin();
                           }, 'Erreur lors de la sauvegarde de la note.')
                         }
-                        className="border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50"
+                        className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1.5 text-xs font-medium hover:bg-slate-50"
                       >
                         Enregistrer la note
                       </button>
@@ -1260,11 +1262,12 @@ export function AdminSecondaryModules({
               {unreadCount > 0 ? ` · ${unreadCount} non lu(s)` : ''})
             </h3>
             <div className="flex flex-wrap items-center gap-2">
-              <label className="inline-flex items-center gap-1.5 text-xs text-[#4A5060]">
+              <label className="inline-flex min-h-[44px] sm:min-h-0 cursor-pointer items-center gap-2 text-xs text-[#4A5060] pr-1">
                 <input
                   type="checkbox"
                   checked={unreadOnly}
                   onChange={(e) => setUnreadOnly(e.target.checked)}
+                  className="h-5 w-5 sm:h-4 sm:w-4 accent-[#074FA9]"
                 />
                 Non lus uniquement
               </label>
@@ -1284,7 +1287,7 @@ export function AdminSecondaryModules({
                       await loadAdmin();
                     }, 'Erreur lors du marquage des messages.')
                   }
-                  className="border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                  className="min-h-[44px] sm:min-h-[34px] border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
                 >
                   Tout marquer lu
                 </button>
@@ -1292,7 +1295,7 @@ export function AdminSecondaryModules({
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="inline-flex items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+                className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
               >
                 <span>Voir page Contact</span>
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -1315,15 +1318,15 @@ export function AdminSecondaryModules({
                   }`}
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <p className="font-semibold text-[#090C14]">
-                        {c.subject} — {c.name} ({c.email})
+                    <div className="min-w-0">
+                      <p className="font-semibold text-[#090C14] break-words">
+                        {c.subject} — {c.name} (<span className="break-all">{c.email}</span>)
                       </p>
                       <p className="mt-1 text-[#4A5060] leading-relaxed">
                         {c.message}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() =>
@@ -1339,7 +1342,7 @@ export function AdminSecondaryModules({
                             await loadAdmin();
                           }, 'Erreur lors de la mise à jour du message.')
                         }
-                        className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                        className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-[#090C14] hover:bg-slate-50"
                       >
                         {c.read ? (
                           <>
@@ -1362,7 +1365,7 @@ export function AdminSecondaryModules({
                             await loadAdmin();
                           }, 'Erreur lors de la suppression du message.')
                         }
-                        className="inline-flex items-center gap-1 border border-slate-300 bg-white px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                        className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 border border-slate-300 bg-white px-3 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         <span>Supprimer</span>
@@ -1390,13 +1393,13 @@ export function AdminSecondaryModules({
           <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
             Abonnés à la newsletter ({adminState.subscribers.length})
           </h2>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
             <input
               type="search"
               placeholder="Filtrer par e-mail..."
               value={subscriberSearch}
               onChange={(e) => setSubscriberSearch(e.target.value)}
-              className="border border-slate-300 px-3 py-1.5 text-xs"
+              className="min-h-[44px] sm:min-h-[36px] w-full sm:w-auto border border-slate-300 px-3 py-1.5 text-base sm:text-xs"
             />
             {adminState.subscribers.length > 0 && (
               <button
@@ -1409,7 +1412,7 @@ export function AdminSecondaryModules({
                   );
                   notify('Export CSV des abonnés téléchargé.');
                 }}
-                className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+                className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1.5 border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-medium text-[#090C14] hover:bg-slate-50"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Exporter CSV</span>
@@ -1428,15 +1431,15 @@ export function AdminSecondaryModules({
                 key={s.id}
                 className="flex flex-wrap items-center justify-between gap-3 py-3"
               >
-                <div>
-                  <span className="font-mono text-xs text-[#090C14]">
+                <div className="min-w-0">
+                  <span className="font-mono text-xs text-[#090C14] break-all">
                     {s.email}
                   </span>
                   <span className="ml-3 text-[11px] text-[#4A5060]">
                     {s.createdAt.slice(0, 10)}
                   </span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <span className="text-xs text-[#04762D]">
                     Consentement vérifié
                   </span>
@@ -1449,7 +1452,7 @@ export function AdminSecondaryModules({
                         await loadAdmin();
                       }, 'Erreur lors de la suppression de l’abonné.')
                     }
-                    className="border border-slate-300 px-2.5 py-1 text-xs text-[#C40406] hover:bg-slate-50"
+                    className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1 text-xs text-[#C40406] hover:bg-slate-50"
                   >
                     Supprimer
                   </button>
@@ -1469,7 +1472,7 @@ export function AdminSecondaryModules({
         <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
           Médiathèque ({adminState.media.length})
         </h2>
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="mt-6 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 lg:grid-cols-3">
           {adminState.media.map((m) => (
             <div key={m.id} className="border border-slate-200 p-2 flex flex-col">
               <img
@@ -1496,16 +1499,16 @@ export function AdminSecondaryModules({
                       notify(`URL : ${m.url}`);
                     }
                   }}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#074FA9] hover:underline"
+                  className="inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 text-xs sm:text-[11px] font-medium text-[#074FA9] hover:underline"
                 >
                   {copiedId === m.id ? (
                     <>
-                      <Check className="h-3 w-3 text-[#04762D]" />
+                      <Check className="h-3.5 w-3.5 sm:h-3 sm:w-3 text-[#04762D]" />
                       <span>Copiée</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3 w-3" />
+                      <Copy className="h-3.5 w-3.5 sm:h-3 sm:w-3" />
                       <span>Copier URL</span>
                     </>
                   )}
@@ -1520,7 +1523,7 @@ export function AdminSecondaryModules({
                       await onDataChanged();
                     }, 'Erreur lors de la suppression du média.')
                   }
-                  className="text-[11px] text-[#C40406] hover:underline"
+                  className="inline-flex min-h-[44px] sm:min-h-[32px] items-center text-xs sm:text-[11px] text-[#C40406] hover:underline"
                 >
                   Supprimer
                 </button>
@@ -1554,7 +1557,7 @@ export function AdminSecondaryModules({
                 setNewMedia({ ...newMedia, title: e.target.value })
               }
               required
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
             />
             <input
               type="text"
@@ -1563,7 +1566,7 @@ export function AdminSecondaryModules({
               onChange={(e) =>
                 setNewMedia({ ...newMedia, alt: e.target.value })
               }
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
             />
             <input
               type="text"
@@ -1573,11 +1576,11 @@ export function AdminSecondaryModules({
                 setNewMedia({ ...newMedia, url: e.target.value, dataUrl: '' })
               }
               required={!newMedia.dataUrl}
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
             />
           </div>
-          <div className="flex flex-wrap items-center gap-4">
-            <label className="inline-flex cursor-pointer items-center gap-2 border border-slate-300 bg-[#F7F8FA] px-3.5 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-100">
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="inline-flex min-h-[44px] w-full sm:w-auto justify-center sm:justify-start cursor-pointer items-center gap-2 border border-slate-300 bg-[#F7F8FA] px-3.5 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-100">
               <Upload className="h-3.5 w-3.5 text-[#074FA9]" />
               <span>
                 {newMedia.dataUrl
@@ -1593,7 +1596,7 @@ export function AdminSecondaryModules({
             </label>
             <button
               type="submit"
-              className="bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+              className="min-h-[44px] sm:min-h-[38px] w-full sm:w-auto bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
             >
               Ajouter à la médiathèque
             </button>
@@ -1612,12 +1615,12 @@ export function AdminSecondaryModules({
           <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
             Paramètres SEO &amp; Redirections
           </h2>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href="/sitemap.xml"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+              className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
             >
               <span>sitemap.xml</span>
               <ExternalLink className="h-3 w-3" />
@@ -1626,7 +1629,7 @@ export function AdminSecondaryModules({
               href="/robots.txt"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
+              className="inline-flex min-h-[44px] sm:min-h-[34px] items-center gap-1 border border-slate-300 px-3 py-1.5 text-xs font-medium text-[#074FA9] hover:bg-slate-50"
             >
               <span>robots.txt</span>
               <ExternalLink className="h-3 w-3" />
@@ -1651,7 +1654,7 @@ export function AdminSecondaryModules({
                   },
                 }))
               }
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
@@ -1670,7 +1673,7 @@ export function AdminSecondaryModules({
                   },
                 }))
               }
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
@@ -1689,7 +1692,7 @@ export function AdminSecondaryModules({
                   },
                 }))
               }
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <button
@@ -1701,7 +1704,7 @@ export function AdminSecondaryModules({
                 await onDataChanged();
               }, 'Erreur lors de la sauvegarde SEO.')
             }
-            className="bg-[#074FA9] px-5 py-2 text-xs font-medium text-white"
+            className="min-h-[44px] sm:min-h-[38px] w-full sm:w-auto bg-[#074FA9] px-5 py-2 text-xs font-medium text-white"
           >
             Enregistrer les paramètres SEO
           </button>
@@ -1715,9 +1718,9 @@ export function AdminSecondaryModules({
             {seo.redirects.map((r) => (
               <li
                 key={r.id}
-                className="py-2.5 flex items-center justify-between gap-3"
+                className="py-2.5 flex flex-wrap items-center justify-between gap-2"
               >
-                <span>
+                <span className="break-all">
                   {r.fromPath} → {r.toPath}{' '}
                   <span className="text-[#4A5060]">({r.statusCode})</span>
                 </span>
@@ -1738,7 +1741,7 @@ export function AdminSecondaryModules({
                       await onDataChanged();
                     }, 'Erreur lors de la suppression de la redirection.')
                   }
-                  className="font-sans text-xs text-[#C40406] hover:underline"
+                  className="inline-flex min-h-[44px] sm:min-h-0 items-center font-sans text-xs text-[#C40406] hover:underline"
                 >
                   Supprimer
                 </button>
@@ -1793,7 +1796,7 @@ export function AdminSecondaryModules({
                 setNewRedirect({ ...newRedirect, fromPath: e.target.value })
               }
               required
-              className="border border-slate-300 px-3 py-2 text-xs font-mono"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs font-mono"
             />
             <input
               type="text"
@@ -1803,7 +1806,7 @@ export function AdminSecondaryModules({
                 setNewRedirect({ ...newRedirect, toPath: e.target.value })
               }
               required
-              className="border border-slate-300 px-3 py-2 text-xs font-mono"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs font-mono"
             />
             <select
               value={newRedirect.statusCode}
@@ -1813,14 +1816,14 @@ export function AdminSecondaryModules({
                   statusCode: Number(e.target.value) as 301 | 302,
                 })
               }
-              className="border border-slate-300 px-3 py-2 text-xs"
+              className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
             >
               <option value={301}>301 (Permanent)</option>
               <option value={302}>302 (Temporaire)</option>
             </select>
             <button
               type="submit"
-              className="bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+              className="min-h-[44px] sm:min-h-[36px] bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
             >
               Ajouter
             </button>
@@ -1866,7 +1869,7 @@ export function AdminSecondaryModules({
                 notify('Sauvegarde JSON du CMS téléchargée.');
               }, 'Erreur lors de l’exportation JSON.')
             }
-            className="inline-flex items-center gap-1.5 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-50"
+            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-1.5 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] hover:bg-slate-50"
           >
             <FileJson className="h-3.5 w-3.5 text-[#074FA9]" />
             <span>Télécharger sauvegarde JSON</span>
@@ -1882,7 +1885,7 @@ export function AdminSecondaryModules({
               type="text"
               value={s.brandName}
               onChange={(e) => updateSettings({ brandName: e.target.value })}
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
@@ -1891,7 +1894,7 @@ export function AdminSecondaryModules({
               type="text"
               value={s.slogan}
               onChange={(e) => updateSettings({ slogan: e.target.value })}
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div className="sm:col-span-2">
@@ -1904,7 +1907,7 @@ export function AdminSecondaryModules({
               onChange={(e) =>
                 updateSettings({ foundingPrinciple: e.target.value })
               }
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
@@ -1913,7 +1916,7 @@ export function AdminSecondaryModules({
               type="email"
               value={s.contactEmail}
               onChange={(e) => updateSettings({ contactEmail: e.target.value })}
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
@@ -1922,7 +1925,7 @@ export function AdminSecondaryModules({
               type="email"
               value={s.pressEmail}
               onChange={(e) => updateSettings({ pressEmail: e.target.value })}
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
@@ -1931,7 +1934,7 @@ export function AdminSecondaryModules({
               type="text"
               value={s.phone}
               onChange={(e) => updateSettings({ phone: e.target.value })}
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
@@ -1944,7 +1947,7 @@ export function AdminSecondaryModules({
               onChange={(e) =>
                 updateSettings({ publicationDirector: e.target.value })
               }
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
           <div>
@@ -1955,7 +1958,7 @@ export function AdminSecondaryModules({
               type="text"
               value={s.hostInfo}
               onChange={(e) => updateSettings({ hostInfo: e.target.value })}
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-sm"
             />
           </div>
         </div>
@@ -1975,7 +1978,7 @@ export function AdminSecondaryModules({
                     socialLinks: { ...s.socialLinks, linkedin: e.target.value },
                   })
                 }
-                className="mt-1 w-full border border-slate-300 px-3 py-2 text-xs"
+                className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
               />
             </div>
             <div>
@@ -1988,7 +1991,7 @@ export function AdminSecondaryModules({
                     socialLinks: { ...s.socialLinks, instagram: e.target.value },
                   })
                 }
-                className="mt-1 w-full border border-slate-300 px-3 py-2 text-xs"
+                className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
               />
             </div>
             <div>
@@ -2001,7 +2004,7 @@ export function AdminSecondaryModules({
                     socialLinks: { ...s.socialLinks, facebook: e.target.value },
                   })
                 }
-                className="mt-1 w-full border border-slate-300 px-3 py-2 text-xs"
+                className="mt-1 w-full min-h-[44px] sm:min-h-[36px] border border-slate-300 px-3 py-2 text-base sm:text-xs"
               />
             </div>
           </div>
@@ -2016,7 +2019,7 @@ export function AdminSecondaryModules({
               await onDataChanged();
             }, 'Erreur lors de la sauvegarde des paramètres.')
           }
-          className="bg-[#074FA9] px-5 py-2 text-xs font-medium text-white"
+          className="min-h-[44px] sm:min-h-[38px] w-full sm:w-auto bg-[#074FA9] px-5 py-2 text-xs font-medium text-white"
         >
           Enregistrer les paramètres du site
         </button>
@@ -2037,7 +2040,7 @@ export function AdminSecondaryModules({
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                   <p className="text-sm font-medium text-[#090C14]">{u.name}</p>
-                  <p className="font-mono text-xs text-[#4A5060]">{u.email}</p>
+                  <p className="font-mono text-xs text-[#4A5060] break-all">{u.email}</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <select
@@ -2058,7 +2061,7 @@ export function AdminSecondaryModules({
                         await loadAdmin();
                       }, 'Erreur lors de la mise à jour du rôle.');
                     }}
-                    className="border border-slate-300 px-2.5 py-1.5 text-xs disabled:bg-slate-100 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-2.5 py-1.5 text-base sm:text-xs disabled:bg-slate-100 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <option value="Super administrateur">
                       Super administrateur
@@ -2086,7 +2089,7 @@ export function AdminSecondaryModules({
                         await loadAdmin();
                       }, 'Erreur lors de la mise à jour du statut.')
                     }
-                    className={`border px-3 py-1.5 text-xs disabled:opacity-60 disabled:cursor-not-allowed ${
+                    className={`min-h-[44px] sm:min-h-[34px] border px-3 py-1.5 text-xs disabled:opacity-60 disabled:cursor-not-allowed ${
                       u.active
                         ? 'border-[#04762D] text-[#04762D]'
                         : 'border-[#C40406] text-[#C40406]'
@@ -2104,7 +2107,7 @@ export function AdminSecondaryModules({
                           await loadAdmin();
                         }, 'Erreur lors de la suppression du compte.')
                       }
-                      className="border border-slate-300 px-2.5 py-1.5 text-xs text-[#C40406] hover:bg-slate-50"
+                      className="min-h-[44px] sm:min-h-[34px] border border-slate-300 px-3 py-1.5 text-xs text-[#C40406] hover:bg-slate-50"
                     >
                       Supprimer
                     </button>
@@ -2124,7 +2127,7 @@ export function AdminSecondaryModules({
                       return (
                         <label
                           key={art.id}
-                          className="flex items-center gap-2 text-xs text-[#090C14]"
+                          className="flex min-h-[44px] sm:min-h-[32px] cursor-pointer items-center gap-2.5 text-xs text-[#090C14]"
                         >
                           <input
                             type="checkbox"
@@ -2142,6 +2145,7 @@ export function AdminSecondaryModules({
                                 await loadAdmin();
                               }, 'Erreur lors de la mise à jour de l’assignation.');
                             }}
+                            className="h-5 w-5 sm:h-4 sm:w-4 shrink-0 accent-[#074FA9]"
                           />
                           <span className="truncate">{art.title}</span>
                         </label>
@@ -2180,7 +2184,7 @@ export function AdminSecondaryModules({
             value={newUser.name}
             onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
             required
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
           <input
             type="email"
@@ -2188,14 +2192,14 @@ export function AdminSecondaryModules({
             value={newUser.email}
             onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
             required
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
           <select
             value={newUser.role}
             onChange={(e) =>
               setNewUser({ ...newUser, role: e.target.value as UserRole })
             }
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           >
             <option value="Super administrateur">Super administrateur</option>
             <option value="Administrateur">Administrateur</option>
@@ -2210,11 +2214,11 @@ export function AdminSecondaryModules({
               setNewUser({ ...newUser, password: e.target.value })
             }
             required
-            className="border border-slate-300 px-3 py-2 text-xs"
+            className="border border-slate-300 px-3 py-2 min-h-[44px] sm:min-h-[36px] text-base sm:text-xs"
           />
           <button
             type="submit"
-            className="w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
+            className="min-h-[44px] sm:min-h-[38px] w-full sm:w-fit bg-[#074FA9] px-4 py-2 text-xs font-medium text-white"
           >
             Créer le compte
           </button>

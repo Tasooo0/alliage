@@ -117,14 +117,14 @@ export function AlmanachPage({
           canonicalPath={`/almanach/${proposal.slug}`}
           structuredData={breadcrumbSchema}
         />
-        <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-3xl px-4 py-7 sm:px-6 sm:py-14">
           <a
             href="/almanach"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/almanach');
             }}
-            className="inline-flex min-h-[36px] items-center gap-2 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
+            className="inline-flex min-h-[44px] sm:min-h-[36px] items-center gap-2 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Retour à L’Almanach
@@ -185,7 +185,7 @@ export function AlmanachPage({
               </div>
             )}
 
-            <div className="border border-slate-200 bg-[#F7F8FA] p-6">
+            <div className="border border-slate-200 bg-[#F7F8FA] p-4 sm:p-6">
               <h2 className="font-serif text-xl font-semibold text-[#090C14]">
                 Impact attendu
               </h2>
@@ -431,14 +431,14 @@ export function AlmanachPage({
                     placeholder="Rechercher une proposition..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="min-h-[42px] sm:min-h-[40px] w-full border border-slate-300 bg-white pl-8 pr-3 py-1.5 text-xs focus:border-[#074FA9] focus:outline-none"
+                    className="min-h-[44px] sm:min-h-[40px] w-full border border-slate-300 bg-white pl-8 pr-3 py-1.5 text-base sm:text-xs focus:border-[#074FA9] focus:outline-none"
                   />
                 </div>
                 <select
                   aria-label="Filtrer par domaine"
                   value={filterCategory}
                   onChange={(e) => setFilterCategory(e.target.value)}
-                  className="min-h-[42px] sm:min-h-[40px] border border-slate-300 bg-white px-3 py-1.5 text-xs focus:border-[#074FA9] focus:outline-none"
+                  className="min-h-[44px] sm:min-h-[40px] border border-slate-300 bg-white px-3 py-1.5 text-base sm:text-xs focus:border-[#074FA9] focus:outline-none"
                 >
                   {availableCategories.map((c) => (
                     <option key={c} value={c}>
@@ -499,7 +499,7 @@ export function AlmanachPage({
                           e.preventDefault();
                           onNavigate(`/almanach/${prop.slug}`);
                         }}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#074FA9] hover:underline"
+                        className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-medium text-[#074FA9] hover:underline"
                       >
                         Consulter la fiche proposition
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -513,7 +513,7 @@ export function AlmanachPage({
 
           {/* Submission Form */}
           <div id="soumettre" className="lg:col-span-6 scroll-mt-24">
-            <div className="border border-slate-200 bg-[#F7F8FA] p-5 sm:p-8">
+            <div className="border border-slate-200 bg-[#F7F8FA] p-4 sm:p-8">
               <h2 className="font-serif text-2xl font-semibold text-[#090C14]">
                 Déposer une proposition
               </h2>
@@ -547,7 +547,7 @@ export function AlmanachPage({
                       type="text"
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.firstName && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -568,7 +568,7 @@ export function AlmanachPage({
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Ex. Rabat, Paris, Lyon..."
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.city && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -590,7 +590,7 @@ export function AlmanachPage({
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                    className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                   />
                   <p className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#4A5060]">
                     <Lock className="h-3 w-3" aria-hidden="true" />
@@ -615,7 +615,7 @@ export function AlmanachPage({
                       type="text"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                     />
                     {errors.title && (
                       <p className="mt-1 text-xs text-[#C40406]">
@@ -634,7 +634,7 @@ export function AlmanachPage({
                       id="prop-category"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:outline-none"
+                      className="mt-1 min-h-[44px] w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:outline-none"
                     >
                       {data.domains.map((d) => (
                         <option key={d.id} value={d.name}>
@@ -657,7 +657,7 @@ export function AlmanachPage({
                     rows={4}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                   />
                   {errors.description && (
                     <p className="mt-1 text-xs text-[#C40406]">
@@ -679,7 +679,7 @@ export function AlmanachPage({
                     placeholder="Ex. Créer un programme de mentorat croisé&#10;Associer les collectivités locales"
                     value={objectivesText}
                     onChange={(e) => setObjectivesText(e.target.value)}
-                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                   />
                 </div>
 
@@ -695,7 +695,7 @@ export function AlmanachPage({
                     rows={3}
                     value={expectedImpact}
                     onChange={(e) => setExpectedImpact(e.target.value)}
-                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                    className="mt-1 w-full border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                   />
                   {errors.expectedImpact && (
                     <p className="mt-1 text-xs text-[#C40406]">
@@ -704,12 +704,12 @@ export function AlmanachPage({
                   )}
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-[#090C14] cursor-pointer">
+                <label className="flex min-h-[44px] py-1 items-start gap-2.5 text-xs text-[#090C14] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={consentPublicIdentity}
                     onChange={(e) => setConsentPublicIdentity(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-[#04762D]"
+                    className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 shrink-0 accent-[#04762D]"
                   />
                   <span>
                     En cas de publication, j’accepte que mon prénom et ma ville
@@ -718,12 +718,12 @@ export function AlmanachPage({
                   </span>
                 </label>
 
-                <label className="flex items-start gap-2.5 text-xs text-[#4A5060] cursor-pointer">
+                <label className="flex min-h-[44px] py-1 items-start gap-2.5 text-xs text-[#4A5060] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={consentPrivacy}
                     onChange={(e) => setConsentPrivacy(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-[#04762D]"
+                    className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 shrink-0 accent-[#04762D]"
                   />
                   <span>
                     J’accepte la{' '}

@@ -141,11 +141,11 @@ export function AdminOverview(props: AdminOverviewProps) {
               </p>
               <p className="mt-1 text-[11px] text-[#4A5060]">{stat.detail}</p>
             </button>
-            <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px]">
+            <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 text-[11px]">
               <button
                 type="button"
                 onClick={() => onSelectModule(stat.moduleId)}
-                className="font-medium text-[#074FA9] hover:underline"
+                className="inline-flex min-h-[40px] sm:min-h-0 items-center font-medium text-[#074FA9] hover:underline"
               >
                 Gérer →
               </button>
@@ -153,7 +153,7 @@ export function AdminOverview(props: AdminOverviewProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate(stat.publicPath!)}
-                  className="inline-flex items-center gap-1 text-[#4A5060] hover:text-[#090C14]"
+                  className="inline-flex min-h-[40px] sm:min-h-0 items-center gap-1 text-[#4A5060] hover:text-[#090C14]"
                 >
                   <span>Voir page</span>
                   <ArrowUpRight className="h-3 w-3" />
@@ -336,7 +336,7 @@ export function AdminOverview(props: AdminOverviewProps) {
                     <button
                       type="button"
                       onClick={() => onSelectModule(item.moduleId)}
-                      className="bg-[#074FA9] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#053B80]"
+                      className="inline-flex min-h-[44px] sm:min-h-[32px] items-center bg-[#074FA9] px-3 sm:px-2.5 py-1.5 sm:py-1 text-xs sm:text-[11px] font-medium text-white hover:bg-[#053B80]"
                     >
                       Traiter →
                     </button>
@@ -390,13 +390,13 @@ export function AdminOverview(props: AdminOverviewProps) {
         <h3 className="font-serif text-base font-semibold text-[#090C14]">
           Raccourcis directs vers le site public
         </h3>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3 -mx-4 px-4 flex flex-nowrap overflow-x-auto no-scrollbar snap-x gap-2 sm:mx-0 sm:px-0 sm:flex-wrap">
           {PUBLIC_SHORTCUTS.map((sc) => (
             <button
               key={sc.path}
               type="button"
               onClick={() => onNavigate(sc.path)}
-              className="inline-flex items-center gap-1.5 border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
+              className="inline-flex min-h-[44px] sm:min-h-[34px] shrink-0 snap-start items-center gap-1.5 border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#090C14] hover:border-[#074FA9] hover:text-[#074FA9]"
             >
               <span>{sc.label}</span>
               <ArrowUpRight className="h-3 w-3" />

@@ -238,7 +238,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                 <a
                   href="/almanach#soumettre"
                   onClick={(e) => handleLink(e, '/almanach#soumettre')}
-                  className="inline-flex items-center gap-2 text-xs font-medium text-[#04762D] hover:underline underline-offset-4"
+                  className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-2 py-1 text-xs font-medium text-[#04762D] hover:underline underline-offset-4"
                 >
                   <span>Déposer une proposition citoyenne dans L’Almanach</span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -261,7 +261,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                 />
                 <figcaption className="flex flex-col gap-2 border-t border-slate-200 bg-white px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4">
                   <div className="flex items-center gap-3 min-w-0">
-                    <AlliageLogo layout="full" className="h-9 w-9 shrink-0" />
+                    <AlliageLogo layout="mark" className="h-9 w-9 shrink-0" />
                     <div className="text-left min-w-0">
                       <p className="font-serif text-xs font-semibold text-[#090C14]">
                         Fig. 1 · Palais Royal de Rabat · 19 octobre 2026
@@ -280,7 +280,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                         '/actualites/audience-palais-royal-rabat-andre-azoulay'
                       )
                     }
-                    className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[#074FA9] hover:underline whitespace-nowrap"
+                    className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1 text-xs sm:text-[11px] font-semibold text-[#074FA9] hover:underline whitespace-nowrap"
                   >
                     Lire le communiqué
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -421,7 +421,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
             </div>
 
             <div className="space-y-8 lg:col-span-8">
-              <blockquote className="border-y border-slate-200 bg-white px-6 py-6 font-serif text-xl italic leading-relaxed text-[#090C14] sm:px-8 sm:text-2xl">
+              <blockquote className="border-y border-slate-200 bg-white px-4 py-5 font-serif text-lg italic leading-relaxed text-[#090C14] sm:px-8 sm:py-6 sm:text-2xl">
                 « {data.siteSettings.foundingPrinciple} »
               </blockquote>
 
@@ -503,7 +503,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
             <a
               href="/nos-actions"
               onClick={(e) => handleLink(e, '/nos-actions')}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#074FA9] hover:underline underline-offset-4"
+              className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#074FA9] hover:underline underline-offset-4"
             >
               Explorer toutes nos actions
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -582,7 +582,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
             <a
               href="/nos-actions"
               onClick={(e) => handleLink(e, '/nos-actions')}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#090C14] hover:text-[#074FA9]"
+              className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#090C14] hover:text-[#074FA9]"
             >
               Archives &amp; fiches initiatives
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -590,7 +590,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
           </div>
 
           {leadAction && (
-            <article className="group mt-10 grid grid-cols-1 overflow-hidden border border-slate-200 bg-white lg:grid-cols-12">
+            <article className="group mt-7 sm:mt-10 grid grid-cols-1 overflow-hidden border border-slate-200 bg-white lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <div className="h-full overflow-hidden border-b border-slate-200 bg-[#EFF2F6] lg:border-b-0 lg:border-r">
                   <img
@@ -601,7 +601,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                   />
                 </div>
               </div>
-              <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
+              <div className="flex flex-col justify-between p-4 sm:p-8 lg:col-span-6">
                 <div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#4A5060]">
                     <span className="inline-flex items-center gap-1.5 font-semibold text-[#04762D]">
@@ -652,13 +652,13 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                   )}
                 </div>
 
-                <div className="mt-6 border-t border-slate-100 pt-4">
+                <div className="mt-6 border-t border-slate-100 pt-3 sm:pt-4">
                   <a
                     href={`/nos-actions/${leadAction.slug}`}
                     onClick={(e) =>
                       handleLink(e, `/nos-actions/${leadAction.slug}`)
                     }
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#074FA9] hover:underline underline-offset-4"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-semibold text-[#074FA9] hover:underline underline-offset-4"
                   >
                     Consulter la fiche action complète
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -685,7 +685,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                       aspectClass="aspect-[16/9]"
                       zoomOnHover
                     />
-                    <div className="flex flex-1 flex-col justify-between p-6">
+                    <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
                       <div>
                         <div className="flex flex-wrap items-center gap-2 text-xs text-[#4A5060]">
                           <span className="inline-flex items-center gap-1.5 font-semibold text-[#04762D]">
@@ -715,13 +715,13 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                           {action.summary}
                         </p>
                       </div>
-                      <div className="mt-6 border-t border-slate-100 pt-4">
+                      <div className="mt-6 border-t border-slate-100 pt-3 sm:pt-4">
                         <a
                           href={`/nos-actions/${action.slug}`}
                           onClick={(e) =>
                             handleLink(e, `/nos-actions/${action.slug}`)
                           }
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#074FA9] hover:underline underline-offset-4"
+                          className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1.5 text-xs font-semibold text-[#074FA9] hover:underline underline-offset-4"
                         >
                           Consulter la fiche action
                           <ArrowRight
@@ -866,7 +866,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
             <a
               href="/actualites"
               onClick={(e) => handleLink(e, '/actualites')}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#074FA9] hover:underline underline-offset-4"
+              className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#074FA9] hover:underline underline-offset-4"
             >
               Toutes les publications
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -878,12 +878,22 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
             {leadArticle && (
               <article className="group flex flex-col justify-between border border-slate-200 bg-white lg:col-span-7">
                 <div>
-                  <EditorialImage
-                    src={leadArticle.imageUrl}
-                    alt={leadArticle.imageAlt}
-                    aspectClass="aspect-[16/10]"
-                    zoomOnHover
-                  />
+                  <a
+                    href={`/actualites/${leadArticle.slug}`}
+                    onClick={(e) =>
+                      handleLink(e, `/actualites/${leadArticle.slug}`)
+                    }
+                    aria-label={leadArticle.title}
+                    className="block"
+                  >
+                    <EditorialImage
+                      src={leadArticle.imageUrl}
+                      alt={leadArticle.imageAlt}
+                      aspectClass="aspect-[16/10]"
+                      zoomOnHover
+                      className="border-0 border-b border-slate-200"
+                    />
+                  </a>
                   <div className="p-4 sm:p-8">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-[#4A5060]">
                       <span className="font-semibold text-[#C40406]">
@@ -933,7 +943,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                     onClick={(e) =>
                       handleLink(e, `/actualites/${leadArticle.slug}`)
                     }
-                    className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-[#074FA9] hover:underline whitespace-nowrap"
+                    className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 text-xs font-semibold text-[#074FA9] hover:underline whitespace-nowrap"
                   >
                     Lire l’article
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -951,14 +961,21 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                       key={article.id}
                       className="group flex gap-3.5 p-4 transition-colors hover:bg-[#F7F8FA] sm:gap-4 sm:p-5"
                     >
-                      <div className="h-20 w-20 sm:w-24 shrink-0 overflow-hidden border border-slate-200 bg-[#EFF2F6]">
+                      <a
+                        href={`/actualites/${article.slug}`}
+                        onClick={(e) =>
+                          handleLink(e, `/actualites/${article.slug}`)
+                        }
+                        aria-label={article.title}
+                        className="block h-20 w-20 sm:w-24 shrink-0 overflow-hidden border border-slate-200 bg-[#EFF2F6]"
+                      >
                         <img
                           src={article.imageUrl}
                           alt={article.imageAlt}
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         />
-                      </div>
+                      </a>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#4A5060]">
                           <span className="font-semibold text-[#C40406]">
@@ -1098,7 +1115,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:justify-end">
               <div
-                className="flex flex-wrap gap-2"
+                className="-mx-4 px-4 flex flex-nowrap overflow-x-auto no-scrollbar snap-x gap-2 sm:mx-0 sm:px-0 sm:flex-wrap"
                 role="group"
                 aria-label="Filtrer la sélection du réseau"
               >
@@ -1108,7 +1125,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                     type="button"
                     onClick={() => setNetworkFilter(tab.id)}
                     aria-pressed={networkFilter === tab.id}
-                    className={`min-h-[40px] sm:min-h-[38px] shrink-0 whitespace-nowrap border px-3 sm:px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-colors ${
+                    className={`min-h-[44px] sm:min-h-[38px] shrink-0 snap-start whitespace-nowrap border px-3 sm:px-3.5 py-2 sm:py-1.5 text-xs font-medium transition-colors ${
                       networkFilter === tab.id
                         ? 'border-[#074FA9] bg-[#074FA9] text-white'
                         : 'border-slate-200 bg-[#F7F8FA] text-[#4A5060] hover:border-slate-300 hover:text-[#090C14]'
@@ -1121,7 +1138,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
               <a
                 href="/le-reseau"
                 onClick={(e) => handleLink(e, '/le-reseau')}
-                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#074FA9] hover:underline underline-offset-4"
+                className="inline-flex min-h-[44px] sm:min-h-0 shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#074FA9] hover:underline underline-offset-4"
               >
                 Annuaire complet ({data.members.length})
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1275,7 +1292,7 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="votre.nom@exemple.fr"
                   required
-                  className="min-h-[46px] flex-1 border border-slate-300 bg-white px-4 py-2.5 text-sm text-[#090C14] placeholder:text-slate-400 focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
+                  className="min-h-[46px] flex-1 border border-slate-300 bg-white px-4 py-2.5 text-base sm:text-sm text-[#090C14] placeholder:text-slate-400 focus:border-[#074FA9] focus:ring-2 focus:ring-[#074FA9]/15 focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -1286,12 +1303,12 @@ export function HomePage({ data, onNavigate }: HomePageProps) {
                 </button>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#4A5060]">
+              <label className="flex min-h-[44px] py-1 cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#4A5060]">
                 <input
                   type="checkbox"
                   checked={consent}
                   onChange={(e) => setConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#074FA9]"
+                  className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 shrink-0 accent-[#074FA9]"
                 />
                 <span>
                   J’accepte que mon adresse e-mail soit utilisée par ALLIAGE pour

@@ -116,6 +116,8 @@ export function ShareButtons({
 }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
   const targets = buildShareUrls(url, title);
+  const canNativeShare =
+    typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   const handleCopy = async () => {
     const ok = await copyTextToClipboard(url);
@@ -127,22 +129,30 @@ export function ShareButtons({
     }
   };
 
+  const handleNativeShare = async () => {
+    try {
+      await navigator.share({ title, url });
+    } catch {
+      // User dismissed native share sheet
+    }
+  };
+
   if (compact) {
     return (
       <div
-        className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[11px] text-[#4A5060]"
+        className="flex flex-nowrap items-center gap-x-2.5 sm:gap-x-3.5 overflow-x-auto no-scrollbar text-[11px] text-[#4A5060]"
         aria-label={`Partager ${title}`}
       >
-        <span className="inline-flex items-center gap-1 uppercase tracking-wider font-medium">
-          <Share2 className="h-3 w-3" aria-hidden="true" />
-          {label}
+        <span className="inline-flex shrink-0 items-center gap-1 uppercase tracking-wider font-medium">
+          <Share2 className="h-3.5 w-3.5 sm:h-3 sm:w-3" aria-hidden="true" />
+          <span className="hidden min-[390px]:inline">{label}</span>
         </span>
         <a
           href={targets.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Partager « ${title} » sur LinkedIn`}
-          className="inline-flex items-center gap-1 font-medium text-[#090C14] hover:text-[#074FA9] transition-colors whitespace-nowrap shrink-0 py-0.5"
+          className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 font-medium text-[#090C14] hover:text-[#074FA9] transition-colors whitespace-nowrap shrink-0 px-1 sm:px-0 py-1.5 sm:py-0.5"
         >
           <LinkedInIcon className="h-3.5 w-3.5" />
           <span>LinkedIn</span>
@@ -153,7 +163,7 @@ export function ShareButtons({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Partager « ${title} » sur Facebook`}
-            className="inline-flex items-center gap-1 font-medium text-[#090C14] hover:text-[#074FA9] transition-colors whitespace-nowrap shrink-0 py-0.5"
+            className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 font-medium text-[#090C14] hover:text-[#074FA9] transition-colors whitespace-nowrap shrink-0 px-1 sm:px-0 py-1.5 sm:py-0.5"
           >
             <FacebookIcon className="h-3.5 w-3.5" />
             <span>Facebook</span>
@@ -164,7 +174,7 @@ export function ShareButtons({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Partager « ${title} » sur WhatsApp`}
-          className="inline-flex items-center gap-1 font-medium text-[#090C14] hover:text-[#04762D] transition-colors whitespace-nowrap shrink-0 py-0.5"
+          className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 font-medium text-[#090C14] hover:text-[#04762D] transition-colors whitespace-nowrap shrink-0 px-1 sm:px-0 py-1.5 sm:py-0.5"
         >
           <WhatsAppIcon className="h-3.5 w-3.5" />
           <span>WhatsApp</span>
@@ -179,13 +189,23 @@ export function ShareButtons({
         <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
         {label}
       </span>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+        {canNativeShare && (
+          <button
+            type="button"
+            onClick={handleNativeShare}
+            className="col-span-2 sm:col-span-1 sm:hidden inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#074FA9] bg-[#F7F8FA] px-3.5 py-2 text-xs font-semibold text-[#074FA9] transition-colors hover:bg-[#074FA9] hover:text-white whitespace-nowrap shrink-0"
+          >
+            <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Partager via l’appareil</span>
+          </button>
+        )}
         <a
           href={targets.linkedin}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Partager « ${title} » sur LinkedIn`}
-          className="inline-flex min-h-[40px] items-center gap-2 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] transition-colors hover:border-[#074FA9] hover:text-[#074FA9] focus-visible:outline-2 focus-visible:outline-[#074FA9] whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] transition-colors hover:border-[#074FA9] hover:text-[#074FA9] focus-visible:outline-2 focus-visible:outline-[#074FA9] whitespace-nowrap shrink-0"
         >
           <LinkedInIcon className="h-3.5 w-3.5" />
           <span>LinkedIn</span>
@@ -196,7 +216,7 @@ export function ShareButtons({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Partager « ${title} » sur Facebook`}
-            className="inline-flex min-h-[40px] items-center gap-2 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] transition-colors hover:border-[#074FA9] hover:text-[#074FA9] focus-visible:outline-2 focus-visible:outline-[#074FA9] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] transition-colors hover:border-[#074FA9] hover:text-[#074FA9] focus-visible:outline-2 focus-visible:outline-[#074FA9] whitespace-nowrap shrink-0"
           >
             <FacebookIcon className="h-3.5 w-3.5" />
             <span>Facebook</span>
@@ -207,7 +227,7 @@ export function ShareButtons({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Partager « ${title} » sur WhatsApp`}
-          className="inline-flex min-h-[40px] items-center gap-2 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] transition-colors hover:border-[#058F37] hover:text-[#04762D] focus-visible:outline-2 focus-visible:outline-[#074FA9] whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-2 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] transition-colors hover:border-[#058F37] hover:text-[#04762D] focus-visible:outline-2 focus-visible:outline-[#074FA9] whitespace-nowrap shrink-0"
         >
           <WhatsAppIcon className="h-3.5 w-3.5" />
           <span>WhatsApp</span>
@@ -216,7 +236,7 @@ export function ShareButtons({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex min-h-[40px] items-center gap-1.5 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-[#074FA9] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] sm:min-h-[40px] items-center justify-center gap-1.5 border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#090C14] transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-[#074FA9] whitespace-nowrap shrink-0"
           >
             {copied ? (
               <>

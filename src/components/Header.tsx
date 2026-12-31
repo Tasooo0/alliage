@@ -18,6 +18,7 @@ interface HeaderProps {
   contactEmail?: string;
   onNavigate: (to: string) => void;
   onOpenSearch: () => void;
+  onMobileOpenChange?: (open: boolean) => void;
 }
 
 export function Header({
@@ -27,6 +28,7 @@ export function Header({
   contactEmail = 'contact@alliage.net',
   onNavigate,
   onOpenSearch,
+  onMobileOpenChange,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -47,6 +49,10 @@ export function Header({
   useEffect(() => {
     setMobileOpen(false);
   }, [currentPath]);
+
+  useEffect(() => {
+    onMobileOpenChange?.(mobileOpen);
+  }, [mobileOpen, onMobileOpenChange]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -107,7 +113,7 @@ export function Header({
           <span className="bg-[#074FA9]" />
         </div>
 
-        <div className="mx-auto flex h-14 sm:h-16 lg:h-[68px] max-w-7xl items-center justify-between gap-2 sm:gap-3 xl:gap-6 px-3.5 sm:px-6 xl:px-8">
+        <div className="mx-auto flex h-[52px] sm:h-16 lg:h-[68px] max-w-7xl items-center justify-between gap-2 sm:gap-3 xl:gap-4 px-3.5 sm:px-6 xl:px-8">
           {/* Zone 1: Official brand lockup */}
           <a
             href="/"
@@ -121,7 +127,7 @@ export function Header({
           {/* Zone 2: Single-line architectural navigation with bottom-flush active rule */}
           <nav
             aria-label="Navigation principale"
-            className="hidden lg:flex h-full items-stretch gap-1 xl:gap-1.5 text-[12.5px] xl:text-[13.5px] font-medium text-[#4A5060]"
+            className="hidden lg:flex h-full items-stretch gap-0.5 xl:gap-1 text-[12.5px] xl:text-[13px] font-medium text-[#4A5060]"
           >
             {navItems.map((item) => {
               const active = isActive(item.path);
@@ -131,7 +137,7 @@ export function Header({
                   href={item.path}
                   onClick={(e) => handleLink(e, item.path)}
                   aria-current={active ? 'page' : undefined}
-                  className={`group relative inline-flex items-center whitespace-nowrap shrink-0 px-2 xl:px-2.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#074FA9] ${
+                  className={`group relative inline-flex items-center whitespace-nowrap shrink-0 px-2 xl:px-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#074FA9] ${
                     active
                       ? 'font-semibold text-[#090C14]'
                       : 'hover:bg-[#F7F8FA]/80 hover:text-[#090C14]'
@@ -162,10 +168,10 @@ export function Header({
                 }}
                 title={`${labels.search.triggerLabel} (⌘K)`}
                 aria-label={labels.search.triggerLabel}
-                className="inline-flex h-[42px] w-[42px] sm:h-9 sm:w-9 xl:w-auto xl:px-3 items-center justify-center gap-2 text-[#4A5060] hover:bg-white hover:text-[#090C14] transition-colors shrink-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#074FA9]"
+                className="inline-flex h-11 w-11 sm:h-9 sm:w-9 xl:w-auto xl:px-3 items-center justify-center gap-2 text-[#4A5060] hover:bg-white hover:text-[#090C14] transition-colors shrink-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#074FA9]"
               >
                 <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="hidden xl:inline text-xs font-medium">
+                <span className="hidden 2xl:inline text-xs font-medium">
                   {labels.search.triggerLabel}
                 </span>
                 <kbd className="hidden xl:inline-block border border-slate-200 bg-white px-1 py-0.5 font-mono text-[10px] leading-none text-[#4A5060]">
@@ -179,7 +185,7 @@ export function Header({
                 title="Espace administratif & CMS"
                 aria-label="Espace administratif & CMS"
                 aria-current={isActive('/admin') ? 'page' : undefined}
-                className={`inline-flex h-[42px] w-[42px] sm:h-9 sm:w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#074FA9] ${
+                className={`inline-flex h-11 w-11 sm:h-9 sm:w-9 xl:w-auto xl:px-2.5 items-center justify-center gap-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#074FA9] ${
                   isActive('/admin')
                     ? 'bg-white text-[#074FA9] font-semibold'
                     : 'text-[#4A5060] hover:bg-white hover:text-[#090C14]'
@@ -244,14 +250,14 @@ export function Header({
           <div
             aria-hidden="true"
             onClick={() => setMobileOpen(false)}
-            className="fixed inset-x-0 bottom-0 top-[59px] sm:top-[67px] z-30 bg-[#090C14]/35 backdrop-blur-[2px] lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[55px] sm:top-[67px] z-30 bg-[#090C14]/35 backdrop-blur-[2px] lg:hidden"
           />
           <div
             id="mobile-navigation-drawer"
             role="dialog"
             aria-modal="true"
             aria-label="Menu de navigation"
-            className="fixed inset-x-0 top-[59px] sm:top-[67px] z-40 max-h-[calc(100dvh-59px)] sm:max-h-[calc(100dvh-67px)] overflow-y-auto overscroll-contain border-b border-slate-200 bg-white lg:hidden shadow-[0_24px_48px_-16px_rgba(9,12,20,0.22)]"
+            className="fixed inset-x-0 top-[55px] sm:top-[67px] z-40 max-h-[calc(100dvh-55px)] sm:max-h-[calc(100dvh-67px)] overflow-y-auto overscroll-contain border-b border-slate-200 bg-white lg:hidden shadow-[0_24px_48px_-16px_rgba(9,12,20,0.22)]"
           >
             <nav
               aria-label="Navigation mobile et tablette"
@@ -375,7 +381,7 @@ export function Header({
                 </p>
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="flex items-center justify-center gap-1.5 py-1 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
+                  className="flex min-h-[44px] sm:min-h-0 items-center justify-center gap-1.5 py-2 sm:py-1 text-xs font-medium text-[#4A5060] hover:text-[#074FA9]"
                 >
                   <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{contactEmail}</span>

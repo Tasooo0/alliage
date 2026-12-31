@@ -66,7 +66,7 @@ export function ReadingProgressBar({
       : null;
 
   return (
-    <div className="fixed top-[59px] sm:top-[67px] lg:top-[71px] left-0 right-0 z-40 pointer-events-none">
+    <div className="fixed top-[55px] sm:top-[67px] lg:top-[71px] left-0 right-0 z-40 pointer-events-none">
       {/* Horizontal 3px Progress Track */}
       <div
         role="progressbar"
@@ -84,9 +84,9 @@ export function ReadingProgressBar({
         />
       </div>
 
-      {/* Subtle Editorial Reading-Time & Progress Readout (reveals once scrolling begins) */}
+      {/* Subtle Editorial Reading-Time & Progress Readout (tablet/desktop only to keep mobile content unobstructed) */}
       {remainingLabel && percent >= 2 && (
-        <div className="mx-auto flex max-w-7xl justify-end px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto hidden sm:flex max-w-7xl justify-end px-4 sm:px-6 lg:px-8">
           <div
             data-testid="reading-time-indicator"
             className="inline-flex items-center gap-2 border border-t-0 border-slate-200 bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#090C14] backdrop-blur-sm shadow-2xs tabular-nums"

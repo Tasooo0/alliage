@@ -26,7 +26,7 @@ export function SeoHead({
   description,
   canonicalPath,
   ogType = 'website',
-  ogImage = '/assets/aistudio/Logo_Rose_Illustration_Mains_Ongles__1__dd8cd483.png',
+  ogImage = '/assets/aistudio/alliage_logo__3__0756151d.png',
   locale = 'fr',
   structuredData,
 }: SeoHeadProps) {

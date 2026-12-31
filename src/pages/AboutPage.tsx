@@ -51,8 +51,8 @@ export function AboutPage({ data, onNavigate }: AboutPageProps) {
               />
               <div className="border border-slate-200 bg-[#F7F8FA] p-4 sm:p-6">
                 <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                  <div className="border border-slate-200 bg-white p-2 shrink-0">
-                    <AlliageLogo layout="full" className="h-14 w-14 sm:h-16 sm:w-16" />
+                  <div className="border border-slate-200 bg-white p-2.5 shrink-0">
+                    <AlliageLogo layout="full" className="h-[76px] w-[76px] sm:h-[84px] sm:w-[84px]" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-widest text-[#4A5060]">

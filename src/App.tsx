@@ -9,6 +9,7 @@ import {
 import { Footer } from './components/Footer';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { Header } from './components/Header';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import {
   applyDocumentLocale,
   getStoredLocale,
@@ -44,6 +45,7 @@ export default function App() {
   );
   const [cookieModalOpen, setCookieModalOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const locale: SupportedLocale = 'fr';
 
   const loadData = useCallback(async () => {
@@ -133,7 +135,7 @@ export default function App() {
   if (!data) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-white px-4">
-        <AlliageLogo layout="full" className="h-24 w-24 opacity-90" />
+        <AlliageLogo layout="full" className="h-28 w-28 sm:h-32 sm:w-32 opacity-95" />
       </div>
     );
   }
@@ -312,6 +314,7 @@ export default function App() {
         contactEmail={data.siteSettings.contactEmail}
         onNavigate={navigate}
         onOpenSearch={() => setSearchOpen(true)}
+        onMobileOpenChange={setMobileMenuOpen}
       />
       <CmsContextBar
         user={sessionUser}
@@ -332,6 +335,13 @@ export default function App() {
         onOpenCookieSettings={() => setCookieModalOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
       />
+      {!cookieBannerOpen && !mobileMenuOpen && !searchOpen && (
+        <MobileBottomNav
+          currentPath={cleanPath}
+          locale={locale}
+          onNavigate={navigate}
+        />
+      )}
       <GlobalSearchModal
         open={searchOpen}
         data={data}
